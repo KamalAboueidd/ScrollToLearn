@@ -34,10 +34,8 @@ The **Critical Rendering Path (CRP)** is the sequence of steps the browser goes 
 5. **Layout (Reflow):** 
    * The browser calculates the exact geometric coordinates and sizes (width, height, and position) of every visible element on the page.
 
-
-## Flash Of Unstyled Content (FOUC)
-
-
-<img width="1200" height="502" alt="1_FkDOc-95tVoOMibLpcT5AA" src="https://github.com/user-attachments/assets/d8152097-a138-4261-8f68-c3b6f885df4b" />
 6. **Paint (Rasterization):** 
    * The final step where the browser draws/paints the actual pixels onto the screen based on the layout calculations and styling instructions.
+
+## Flash Of Unstyled Content (FOUC)
+<img width="1200" height="502" alt="1_FkDOc-95tVoOMibLpcT5AA" src="https://github.com/user-attachments/assets/d8152097-a138-4261-8f68-c3b6f885df4b" />
