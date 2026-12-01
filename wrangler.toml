@@ -13,9 +13,10 @@ database_name = "scroll_to_learn_db"
 database_id = "4416c3d9-3ff7-4cb8-9b63-fd03f4d7a28e"
 migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "MEDIA_BUCKET"
-bucket_name = "scroll-to-learn-media"
+# Enable R2 in Cloudflare Dashboard and uncomment below when ready:
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "scroll-to-learn-media"
 
 [vars]
 SITE_URL = "https://scrolltolearn.dev"

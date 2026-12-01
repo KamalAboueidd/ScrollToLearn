@@ -44,8 +44,8 @@ export async function POST(context) {
   const env = context.locals?.runtime?.env;
   const db = env?.DB;
   const bucket = env?.MEDIA_BUCKET;
-  if (!db || !bucket) {
-    return errorResponse('Storage bindings (DB or MEDIA_BUCKET) not configured', 500);
+  if (!db) {
+    return errorResponse('Database binding (DB) not configured', 500);
   }
 
   let formData;
@@ -97,11 +97,28 @@ export async function POST(context) {
   const r2Key = `${folder}/${year}/${month}/${uuid}.${ext}`;
 
   const buffer = await file.arrayBuffer();
-  await bucket.put(r2Key, buffer, {
-    httpMetadata: {
-      contentType: baseMime,
-    },
-  });
+  if (bucket) {
+    await bucket.put(r2Key, buffer, {
+      httpMetadata: {
+        contentType: baseMime,
+      },
+    });
+  } else {
+    // D1 fallback when R2 is not enabled
+    if (file.size > 1500 * 1024) {
+      return errorResponse('Without R2 enabled, max file size is 1.5 MB.', 400);
+    }
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    const dataBase64 = btoa(binary);
+    await db
+      .prepare('INSERT INTO media_blobs (r2_key, content_type, data_base64) VALUES (?, ?, ?)')
+      .bind(r2Key, baseMime, dataBase64)
+      .run();
+  }
 
   const url = `/api/media/${r2Key}`;
   const safeFilename = (file.name || `${mediaType}.${ext}`).replace(/[^\w.\- ]+/g, '').slice(0, 120);

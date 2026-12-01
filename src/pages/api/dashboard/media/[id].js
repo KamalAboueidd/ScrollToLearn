@@ -11,8 +11,8 @@ export async function DELETE(context) {
   const env = context.locals?.runtime?.env;
   const db = env?.DB;
   const bucket = env?.MEDIA_BUCKET;
-  if (!db || !bucket) {
-    return errorResponse('Storage bindings not configured', 500);
+  if (!db) {
+    return errorResponse('Database binding not configured', 500);
   }
 
   const deleted = await deleteMediaRecord(db, context.params.id);
@@ -21,9 +21,12 @@ export async function DELETE(context) {
   }
 
   try {
-    await bucket.delete(deleted.r2_key);
+    if (bucket) {
+      await bucket.delete(deleted.r2_key);
+    }
+    await db.prepare('DELETE FROM media_blobs WHERE r2_key = ?').bind(deleted.r2_key).run();
   } catch {
-    // Even if R2 object was already removed, DB record is cleaned up
+    // Cleanup best-effort
   }
 
   return jsonResponse({ ok: true });
