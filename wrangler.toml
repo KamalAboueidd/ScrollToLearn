@@ -10,7 +10,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "scroll_to_learn_db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "4416c3d9-3ff7-4cb8-9b63-fd03f4d7a28e"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
