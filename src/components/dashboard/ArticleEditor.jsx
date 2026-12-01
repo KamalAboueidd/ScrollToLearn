@@ -88,7 +88,7 @@ function DarkSelect({ value, options, onChange, ariaLabel }) {
         <ul
           role="listbox"
           aria-label={ariaLabel}
-          className="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-[#0D0D0D] border border-[#242424] rounded-md py-1 z-30"
+          className={clsx('absolute', 'left-0', 'right-0', 'mt-1', 'max-h-60', 'overflow-y-auto', 'bg-[#0D0D0D]', 'border', 'border-[#242424]', 'rounded-md', 'py-1', 'z-30')}
         >
           {options.map((opt) => {
             const selected = opt === value;
@@ -107,7 +107,7 @@ function DarkSelect({ value, options, onChange, ariaLabel }) {
                   }`}
                 >
                   <span className="truncate">{opt}</span>
-                  {selected && <Check size={12} className="text-white shrink-0" />}
+                  {selected && <Check size={12} className={clsx('text-white', 'shrink-0')} />}
                 </button>
               </li>
             );
@@ -645,8 +645,8 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
   return (
     <div className="space-y-6">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#1F1F1F]">
-        <div className="flex items-center gap-3 text-xs">
+      <div className={clsx('flex', 'flex-wrap', 'items-center', 'justify-between', 'gap-4', 'pb-4', 'border-b', 'border-[#1F1F1F]')}>
+        <div className={clsx('flex', 'items-center', 'gap-3', 'text-xs')}>
           <span
             className={`px-2 py-0.5 rounded border ${
               status === 'published'
@@ -659,11 +659,11 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
           <span className="text-[#888888]">{saveState}</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className={clsx('flex', 'flex-wrap', 'items-center', 'gap-3')}>
           <button
             type="button"
             onClick={() => setShowPreview(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-[#888888] hover:text-white transition-colors cursor-pointer"
+            className={clsx('inline-flex', 'items-center', 'gap-1.5', 'px-3', 'py-1.5', 'text-xs', 'text-[#888888]', 'hover:text-white', 'transition-colors', 'cursor-pointer')}
           >
             <Eye size={14} />
             <span>Preview</span>
@@ -673,7 +673,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
             <button
               type="button"
               onClick={() => persistArticle('draft')}
-              className="px-3.5 py-1.5 text-xs font-medium border border-[#2A2A2A] text-[#888888] hover:text-white hover:border-[#444444] rounded transition-colors cursor-pointer"
+              className={clsx('px-3.5', 'py-1.5', 'text-xs', 'font-medium', 'border', 'border-[#2A2A2A]', 'text-[#888888]', 'hover:text-white', 'hover:border-[#444444]', 'rounded', 'transition-colors', 'cursor-pointer')}
             >
               Unpublish
             </button>
@@ -684,7 +684,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               href={`/articles/${slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-[#888888] hover:text-white transition-colors"
+              className={clsx('inline-flex', 'items-center', 'gap-1.5', 'px-3', 'py-1.5', 'text-xs', 'text-[#888888]', 'hover:text-white', 'transition-colors')}
             >
               <span>View live</span>
               <ExternalLink size={13} />
@@ -696,7 +696,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               type="button"
               onClick={() => persistArticle('draft')}
               disabled={publishing}
-              className="px-3.5 py-1.5 text-xs font-medium border border-[#2A2A2A] text-white hover:border-white rounded transition-colors cursor-pointer disabled:opacity-50"
+              className={clsx('px-3.5', 'py-1.5', 'text-xs', 'font-medium', 'border', 'border-[#2A2A2A]', 'text-white', 'hover:border-white', 'rounded', 'transition-colors', 'cursor-pointer', 'disabled:opacity-50')}
             >
               Save Draft
             </button>
@@ -706,7 +706,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
             type="button"
             onClick={handlePublishClick}
             disabled={publishing}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-white text-[#090909] rounded hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-70"
+            className={clsx('inline-flex', 'items-center', 'gap-1.5', 'px-4', 'py-1.5', 'text-xs', 'font-medium', 'bg-white', 'text-[#090909]', 'rounded', 'hover:opacity-90', 'transition-opacity', 'cursor-pointer', 'disabled:opacity-70')}
           >
             {publishing && <Loader2 size={13} className="animate-spin" />}
             <span>
@@ -721,14 +721,14 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
       </div>
 
       {errorMsg && (
-        <div role="alert" className="text-xs text-red-400 border border-red-900/60 bg-red-950/30 px-4 py-2.5 rounded">
+        <div role="alert" className={clsx('text-xs', 'text-red-400', 'border', 'border-red-900/60', 'bg-red-950/30', 'px-4', 'py-2.5', 'rounded')}>
           {errorMsg}
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className={clsx('grid', 'grid-cols-1', 'lg:grid-cols-12', 'gap-8', 'items-start')}>
         {/* Main Writing Column */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className={clsx('lg:col-span-8', 'space-y-5')}>
           {/* Title & Description */}
           <div className="space-y-3">
             <input
@@ -736,10 +736,10 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Article title..."
-              className="w-full bg-transparent text-2xl sm:text-3xl font-bold tracking-tight text-white placeholder-[#444444] focus:outline-none"
+              className={clsx('w-full', 'bg-transparent', 'text-2xl', 'sm:text-3xl', 'font-bold', 'tracking-tight', 'text-white', 'placeholder-[#444444]', 'focus:outline-none')}
             />
 
-            <div className="flex items-center gap-2 text-xs text-[#888888]">
+            <div className={clsx('flex', 'items-center', 'gap-2', 'text-xs', 'text-[#888888]')}>
               <span>/articles/</span>
               <input
                 type="text"
@@ -750,7 +750,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                   markDirty();
                 }}
                 placeholder="article-slug"
-                className="flex-1 bg-transparent text-[#CCCCCC] focus:outline-none focus:text-white font-mono"
+                className={clsx('flex-1', 'bg-transparent', 'text-[#CCCCCC]', 'focus:outline-none', 'focus:text-white', 'font-mono')}
               />
             </div>
 
@@ -762,14 +762,14 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 markDirty();
               }}
               placeholder="Short editorial summary or subtitle..."
-              className="w-full bg-transparent text-sm sm:text-base text-[#AAAAAA] placeholder-[#444444] focus:outline-none resize-none leading-relaxed"
+              className={clsx('w-full', 'bg-transparent', 'text-sm', 'sm:text-base', 'text-[#AAAAAA]', 'placeholder-[#444444]', 'focus:outline-none', 'resize-none', 'leading-relaxed')}
             />
           </div>
 
           {/* Tiptap Editor Surface */}
-          <div className="bg-[#0D0D0D] border border-[#1F1F1F] rounded-md">
+          <div className={clsx('bg-[#0D0D0D]', 'border', 'border-[#1F1F1F]', 'rounded-md')}>
             {/* Minimal Toolbar (No background containers or borders on icons) */}
-            <div className="sticky top-0 z-10 bg-[#0D0D0D] border-b border-[#1F1F1F] px-3 py-2 flex flex-wrap items-center gap-1">
+            <div className={clsx('sticky', 'top-0', 'z-10', 'bg-[#0D0D0D]', 'border-b', 'border-[#1F1F1F]', 'px-3', 'py-2', 'flex', 'flex-wrap', 'items-center', 'gap-1')}>
               <ToolbarButton
                 title="Bold"
                 active={editor?.isActive('bold')}
@@ -799,7 +799,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 <Strikethrough size={15} />
               </ToolbarButton>
 
-              <span className="w-px h-4 bg-[#222222] mx-1.5" />
+              <span className={clsx('w-px', 'h-4', 'bg-[#222222]', 'mx-1.5')} />
 
               <ToolbarButton
                 title="Heading 1"
@@ -823,7 +823,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 <Heading3 size={15} />
               </ToolbarButton>
 
-              <span className="w-px h-4 bg-[#222222] mx-1.5" />
+              <span className={clsx('w-px', 'h-4', 'bg-[#222222]', 'mx-1.5')} />
 
               <ToolbarButton
                 title="Bullet List"
@@ -860,7 +860,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 <Minus size={15} />
               </ToolbarButton>
 
-              <span className="w-px h-4 bg-[#222222] mx-1.5" />
+              <span className={clsx('w-px', 'h-4', 'bg-[#222222]', 'mx-1.5')} />
 
               <ToolbarButton
                 title="Add Link"
@@ -872,7 +872,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               <label
                 title="Upload Inline Image"
                 aria-label="Upload Inline Image"
-                className="p-1.5 transition-opacity cursor-pointer text-[#888888] opacity-75 hover:opacity-100 hover:text-white inline-flex items-center"
+                className={clsx('p-1.5', 'transition-opacity', 'cursor-pointer', 'text-[#888888]', 'opacity-75', 'hover:opacity-100', 'hover:text-white', 'inline-flex', 'items-center')}
               >
                 <Upload size={15} />
                 <input
@@ -894,7 +894,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 <ImageIcon size={15} />
               </ToolbarButton>
 
-              <span className="w-px h-4 bg-[#222222] mx-1.5" />
+              <span className={clsx('w-px', 'h-4', 'bg-[#222222]', 'mx-1.5')} />
 
               <ToolbarButton
                 title="Undo"
@@ -914,9 +914,9 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
 
             {/* Contextual Image Toolbar when an inline image is selected */}
             {editor?.isActive('image') && (
-              <div className="bg-[#141414] border-b border-[#222222] px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex flex-wrap items-center gap-3">
-                  <label className="text-white hover:opacity-80 cursor-pointer font-medium">
+              <div className={clsx('bg-[#141414]', 'border-b', 'border-[#222222]', 'px-4', 'py-2', 'flex', 'flex-wrap', 'items-center', 'justify-between', 'gap-3', 'text-xs')}>
+                <div className={clsx('flex', 'flex-wrap', 'items-center', 'gap-3')}>
+                  <label className={clsx('text-white', 'hover:opacity-80', 'cursor-pointer', 'font-medium')}>
                     <span>Replace image</span>
                     <input
                       type="file"
@@ -933,7 +933,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                   <button
                     type="button"
                     onClick={() => setMediaModalTarget('replace-inline')}
-                    className="text-[#888888] hover:text-white cursor-pointer"
+                    className={clsx('text-[#888888]', 'hover:text-white', 'cursor-pointer')}
                   >
                     From library
                   </button>
@@ -948,7 +948,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                         markDirty();
                       }
                     }}
-                    className="text-[#888888] hover:text-white cursor-pointer"
+                    className={clsx('text-[#888888]', 'hover:text-white', 'cursor-pointer')}
                   >
                     Alt text
                   </button>
@@ -962,7 +962,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                   }}
                   title="Delete image"
                   aria-label="Delete image"
-                  className="text-red-400 hover:text-red-300 cursor-pointer inline-flex items-center gap-1"
+                  className={clsx('text-red-400', 'hover:text-red-300', 'cursor-pointer', 'inline-flex', 'items-center', 'gap-1')}
                 >
                   <Trash2 size={14} />
                   <span>Delete</span>
@@ -970,18 +970,18 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               </div>
             )}
 
-            <div className="p-5 sm:p-7 tiptap-editor-content">
+            <div className={clsx('p-5', 'sm:p-7', 'tiptap-editor-content')}>
               <EditorContent editor={editor} />
             </div>
           </div>
         </div>
 
         {/* Metadata, Source Tracking & Audio Sidebar */}
-        <div className="lg:col-span-4 space-y-5">
+        <div className={clsx('lg:col-span-4', 'space-y-5')}>
           <button
             type="button"
             onClick={() => setShowMeta(!showMeta)}
-            className="lg:hidden w-full flex items-center justify-between px-4 py-2.5 bg-[#111111] border border-[#1F1F1F] rounded text-xs font-medium text-white cursor-pointer"
+            className={clsx('lg:hidden', 'w-full', 'flex', 'items-center', 'justify-between', 'px-4', 'py-2.5', 'bg-[#111111]', 'border', 'border-[#1F1F1F]', 'rounded', 'text-xs', 'font-medium', 'text-white', 'cursor-pointer')}
           >
             <span>Article Details & Source Tracking</span>
             {showMeta ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -989,9 +989,9 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
 
           <div className={`${showMeta ? 'block' : 'hidden'} lg:block space-y-5`}>
             {/* Cover Image */}
-            <div className="bg-[#111111] border border-[#1F1F1F] rounded-md p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-white">Cover Image</span>
+            <div className={clsx('bg-[#111111]', 'border', 'border-[#1F1F1F]', 'rounded-md', 'p-4', 'space-y-3')}>
+              <div className={clsx('flex', 'items-center', 'justify-between')}>
+                <span className={clsx('text-xs', 'font-medium', 'text-white')}>Cover Image</span>
                 {coverImageUrl && (
                   <button
                     type="button"
@@ -999,7 +999,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                       setCoverImageUrl('');
                       markDirty();
                     }}
-                    className="text-[11px] text-[#888888] hover:text-red-400 cursor-pointer"
+                    className={clsx('text-[11px]', 'text-[#888888]', 'hover:text-red-400', 'cursor-pointer')}
                   >
                     Remove
                   </button>
@@ -1007,12 +1007,12 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               </div>
 
               {coverImageUrl && (
-                <div className="aspect-[16/9] rounded overflow-hidden border border-[#1F1F1F] bg-[#090909]">
-                  <img src={coverImageUrl} alt="Cover preview" className="w-full h-full object-cover" />
+                <div className={clsx('aspect-[16/9]', 'rounded', 'overflow-hidden', 'border', 'border-[#1F1F1F]', 'bg-[#090909]')}>
+                  <img src={coverImageUrl} alt="Cover preview" className={clsx('w-full', 'h-full', 'object-cover')} />
                 </div>
               )}
 
-              <div className="flex items-center gap-2">
+              <div className={clsx('flex', 'items-center', 'gap-2')}>
                 <label
                   className={`flex-1 py-1.5 text-xs text-center border border-[#242424] rounded text-white hover:border-white transition-colors cursor-pointer ${
                     uploadingCover ? 'opacity-50 pointer-events-none' : ''
@@ -1035,7 +1035,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 <button
                   type="button"
                   onClick={() => setMediaModalTarget('cover')}
-                  className="flex-1 py-1.5 text-xs border border-[#242424] rounded text-[#888888] hover:text-white hover:border-[#444444] transition-colors cursor-pointer"
+                  className={clsx('flex-1', 'py-1.5', 'text-xs', 'border', 'border-[#242424]', 'rounded', 'text-[#888888]', 'hover:text-white', 'hover:border-[#444444]', 'transition-colors', 'cursor-pointer')}
                 >
                   Library
                 </button>
@@ -1043,10 +1043,10 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
             </div>
 
             {/* Topics & Tags */}
-            <div className="bg-[#111111] border border-[#1F1F1F] rounded-md p-4 space-y-4">
+            <div className={clsx('bg-[#111111]', 'border', 'border-[#1F1F1F]', 'rounded-md', 'p-4', 'space-y-4')}>
               <div>
-                <span className="block text-xs font-medium text-white mb-2">Topics</span>
-                <div className="flex flex-wrap gap-1.5">
+                <span className={clsx('block', 'text-xs', 'font-medium', 'text-white', 'mb-2')}>Topics</span>
+                <div className={clsx('flex', 'flex-wrap', 'gap-1.5')}>
                   {availableTopics.map((t) => {
                     const selected = selectedTopicIds.includes(t.id);
                     return (
@@ -1065,7 +1065,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                     );
                   })}
                 </div>
-                <div className="flex items-center gap-2 mt-3">
+                <div className={clsx('flex', 'items-center', 'gap-2', 'mt-3')}>
                   <input
                     type="text"
                     value={newTopicName}
@@ -1077,13 +1077,13 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                       }
                     }}
                     placeholder="Write a new topic..."
-                    className="flex-1 px-2.5 py-1.5 text-xs bg-[#090909] border border-[#242424] rounded text-white placeholder-[#666666] focus:outline-none focus:border-white"
+                    className={clsx('flex-1', 'px-2.5', 'py-1.5', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white', 'placeholder-[#666666]', 'focus:outline-none', 'focus:border-white')}
                   />
                   <button
                     type="button"
                     onClick={handleCreateTopic}
                     disabled={addingTopic || !newTopicName.trim()}
-                    className="px-3 py-1.5 text-xs font-medium bg-white text-[#090909] rounded hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer"
+                    className={clsx('px-3', 'py-1.5', 'text-xs', 'font-medium', 'bg-white', 'text-[#090909]', 'rounded', 'hover:opacity-90', 'transition-opacity', 'disabled:opacity-40', 'cursor-pointer')}
                   >
                     {addingTopic ? '...' : 'Add'}
                   </button>
@@ -1091,22 +1091,22 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-white mb-2">
+                <label className={clsx('block', 'text-xs', 'font-medium', 'text-white', 'mb-2')}>
                   Tags
                 </label>
                 {selectedTags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mb-2.5">
+                  <div className={clsx('flex', 'flex-wrap', 'gap-1.5', 'mb-2.5')}>
                     {selectedTags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs bg-[#090909] border border-[#242424] rounded text-white"
+                        className={clsx('inline-flex', 'items-center', 'gap-1.5', 'px-2.5', 'py-1', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white')}
                       >
                         <span>#{tag}</span>
                         <button
                           type="button"
                           onClick={() => handleRemoveTag(tag)}
                           aria-label={`Remove tag ${tag}`}
-                          className="text-[#888888] hover:text-white cursor-pointer leading-none"
+                          className={clsx('text-[#888888]', 'hover:text-white', 'cursor-pointer', 'leading-none')}
                         >
                           ×
                         </button>
@@ -1114,7 +1114,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                     ))}
                   </div>
                 )}
-                <div className="flex items-center gap-2">
+                <div className={clsx('flex', 'items-center', 'gap-2')}>
                   <input
                     type="text"
                     value={newTagName}
@@ -1126,13 +1126,13 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                       }
                     }}
                     placeholder="Add a tag..."
-                    className="flex-1 px-2.5 py-1.5 text-xs bg-[#090909] border border-[#242424] rounded text-white placeholder-[#666666] focus:outline-none focus:border-white"
+                    className={clsx('flex-1', 'px-2.5', 'py-1.5', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white', 'placeholder-[#666666]', 'focus:outline-none', 'focus:border-white')}
                   />
                   <button
                     type="button"
                     onClick={handleAddTag}
                     disabled={!newTagName.trim()}
-                    className="px-3 py-1.5 text-xs font-medium bg-white text-[#090909] rounded hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer"
+                    className={clsx('px-3', 'py-1.5', 'text-xs', 'font-medium', 'bg-white', 'text-[#090909]', 'rounded', 'hover:opacity-90', 'transition-opacity', 'disabled:opacity-40', 'cursor-pointer')}
                   >
                     Add
                   </button>
@@ -1140,7 +1140,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-white mb-1.5">
+                <label className={clsx('block', 'text-xs', 'font-medium', 'text-white', 'mb-1.5')}>
                   Publication Date
                 </label>
                 <input
@@ -1155,16 +1155,16 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                     setPublishedAt(e.target.value);
                     markDirty();
                   }}
-                  className="w-full px-3 py-1.5 text-xs bg-[#090909] border border-[#242424] rounded text-white focus:outline-none focus:border-white [color-scheme:dark] cursor-pointer"
+                  className={clsx('w-full', 'px-3', 'py-1.5', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white', 'focus:outline-none', 'focus:border-white', '[color-scheme:dark]', 'cursor-pointer')}
                 />
               </div>
             </div>
 
             {/* Source Tracking System */}
-            <div className="bg-[#111111] border border-[#1F1F1F] rounded-md p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-white">Source Tracking</span>
-                <label className="inline-flex items-center gap-1.5 text-[11px] text-[#888888] cursor-pointer">
+            <div className={clsx('bg-[#111111]', 'border', 'border-[#1F1F1F]', 'rounded-md', 'p-4', 'space-y-3')}>
+              <div className={clsx('flex', 'items-center', 'justify-between')}>
+                <span className={clsx('text-xs', 'font-medium', 'text-white')}>Source Tracking</span>
+                <label className={clsx('inline-flex', 'items-center', 'gap-1.5', 'text-[11px]', 'text-[#888888]', 'cursor-pointer')}>
                   <input
                     type="checkbox"
                     checked={sourcePublic}
@@ -1179,7 +1179,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#888888] mb-1">Discovery Platform</label>
+                <label className={clsx('block', 'text-[11px]', 'text-[#888888]', 'mb-1')}>Discovery Platform</label>
                 <DarkSelect
                   value={sourcePlatform}
                   options={SUPPORTED_PLATFORMS}
@@ -1192,7 +1192,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#888888] mb-1">Original Post URL</label>
+                <label className={clsx('block', 'text-[11px]', 'text-[#888888]', 'mb-1')}>Original Post URL</label>
                 <input
                   type="url"
                   value={sourceUrl}
@@ -1201,13 +1201,13 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                     markDirty();
                   }}
                   placeholder="https://..."
-                  className="w-full px-2.5 py-1.5 text-xs bg-[#090909] border border-[#242424] rounded text-white focus:outline-none focus:border-white"
+                  className={clsx('w-full', 'px-2.5', 'py-1.5', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white', 'focus:outline-none', 'focus:border-white')}
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className={clsx('grid', 'grid-cols-2', 'gap-2')}>
                 <div>
-                  <label className="block text-[11px] text-[#888888] mb-1">Creator / Author</label>
+                  <label className={clsx('block', 'text-[11px]', 'text-[#888888]', 'mb-1')}>Creator / Author</label>
                   <input
                     type="text"
                     value={sourceAuthor}
@@ -1216,11 +1216,11 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                       markDirty();
                     }}
                     placeholder="@handle"
-                    className="w-full px-2.5 py-1.5 text-xs bg-[#090909] border border-[#242424] rounded text-white focus:outline-none focus:border-white"
+                    className={clsx('w-full', 'px-2.5', 'py-1.5', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white', 'focus:outline-none', 'focus:border-white')}
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#888888] mb-1">Discovery Date</label>
+                  <label className={clsx('block', 'text-[11px]', 'text-[#888888]', 'mb-1')}>Discovery Date</label>
                   <input
                     type="date"
                     value={sourceDate}
@@ -1233,13 +1233,13 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                       setSourceDate(e.target.value);
                       markDirty();
                     }}
-                    className="w-full px-2.5 py-1.5 text-xs bg-[#090909] border border-[#242424] rounded text-white focus:outline-none focus:border-white [color-scheme:dark] cursor-pointer"
+                    className={clsx('w-full', 'px-2.5', 'py-1.5', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white', 'focus:outline-none', 'focus:border-white', '[color-scheme:dark]', 'cursor-pointer')}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] text-[#888888] mb-1">
+                <label className={clsx('block', 'text-[11px]', 'text-[#888888]', 'mb-1')}>
                   Personal Notes (always private)
                 </label>
                 <textarea
@@ -1250,15 +1250,15 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                     markDirty();
                   }}
                   placeholder="Why this caught my attention, follow-up questions..."
-                  className="w-full px-2.5 py-1.5 text-xs bg-[#090909] border border-[#242424] rounded text-white focus:outline-none focus:border-white resize-y"
+                  className={clsx('w-full', 'px-2.5', 'py-1.5', 'text-xs', 'bg-[#090909]', 'border', 'border-[#242424]', 'rounded', 'text-white', 'focus:outline-none', 'focus:border-white', 'resize-y')}
                 />
               </div>
             </div>
 
             {/* Audio Recording & Attachment */}
-            <div className="bg-[#111111] border border-[#1F1F1F] rounded-md p-4 space-y-2.5">
-              <span className="block text-xs font-medium text-white">Audio Companion</span>
-              <p className="text-[11px] text-[#888888]">
+            <div className={clsx('bg-[#111111]', 'border', 'border-[#1F1F1F]', 'rounded-md', 'p-4', 'space-y-2.5')}>
+              <span className={clsx('block', 'text-xs', 'font-medium', 'text-white')}>Audio Companion</span>
+              <p className={clsx('text-[11px]', 'text-[#888888]')}>
                 Record voice thoughts directly or attach an audio file.
               </p>
               <AudioRecorder
@@ -1294,18 +1294,18 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
 
       {/* Editorial Preview Modal */}
       {showPreview && (
-        <div className="fixed inset-0 z-50 bg-black/85 overflow-y-auto px-4 py-10">
-          <div className="max-w-[740px] mx-auto bg-white text-[#111111] rounded-md p-6 sm:p-12 relative">
+        <div className={clsx('fixed', 'inset-0', 'z-50', 'bg-black/85', 'overflow-y-auto', 'px-4', 'py-10')}>
+          <div className={clsx('max-w-[740px]', 'mx-auto', 'bg-white', 'text-[#111111]', 'rounded-md', 'p-6', 'sm:p-12', 'relative')}>
             <button
               type="button"
               onClick={() => setShowPreview(false)}
               aria-label="Close preview"
-              className="absolute top-5 right-5 text-[#777777] hover:text-[#111111] cursor-pointer"
+              className={clsx('absolute', 'top-5', 'right-5', 'text-[#777777]', 'hover:text-[#111111]', 'cursor-pointer')}
             >
               <X size={20} />
             </button>
 
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777] mb-6">
+            <p className={clsx('text-[11px]', 'font-mono', 'uppercase', 'tracking-[0.14em]', 'text-[#777777]', 'mb-6')}>
               Live Publication Preview
             </p>
 
@@ -1314,19 +1314,19 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 <img
                   src={coverImageUrl}
                   alt={title}
-                  className="w-full rounded-md max-h-[420px] object-cover"
+                  className={clsx('w-full', 'rounded-md', 'max-h-[420px]', 'object-cover')}
                 />
               </figure>
             )}
 
-            <header className="space-y-3 pb-6 border-b border-[#E7E7E7]">
-              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-[#777777]">
+            <header className={clsx('space-y-3', 'pb-6', 'border-b', 'border-[#E7E7E7]')}>
+              <div className={clsx('flex', 'flex-wrap', 'items-center', 'gap-x-1.5', 'gap-y-1', 'text-xs', 'text-[#777777]')}>
                 {availableTopics
                   .filter((t) => selectedTopicIds.includes(t.id))
                   .map((t, idx) => (
                     <React.Fragment key={t.id}>
                       {idx > 0 && <span aria-hidden="true">·</span>}
-                      <span className="font-bold text-[#111111]">{t.name}</span>
+                      <span className={clsx('font-bold', 'text-[#111111]')}>{t.name}</span>
                     </React.Fragment>
                   ))}
                 {selectedTopicIds.length > 0 && <span aria-hidden="true">·</span>}
@@ -1343,12 +1343,12 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-[38px] font-bold tracking-[-0.03em] text-[#111111] leading-[1.12]">
+              <h1 className={clsx('text-3xl', 'sm:text-[38px]', 'font-bold', 'tracking-[-0.03em]', 'text-[#111111]', 'leading-[1.12]')}>
                 {title || 'Untitled Article'}
               </h1>
 
               {description && (
-                <p className="text-base sm:text-lg font-medium text-[#555555] leading-snug">
+                <p className={clsx('text-base', 'sm:text-lg', 'font-medium', 'text-[#555555]', 'leading-snug')}>
                   {description}
                 </p>
               )}
@@ -1359,8 +1359,8 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
             </div>
 
             {audioUrl && (
-              <div className="mt-10 pt-6 border-t border-[#E7E7E7] space-y-1">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#777777]">
+              <div className={clsx('mt-10', 'pt-6', 'border-t', 'border-[#E7E7E7]', 'space-y-1')}>
+                <span className={clsx('block', 'text-[11px]', 'font-bold', 'uppercase', 'tracking-wider', 'text-[#777777]')}>
                   Audio Note
                 </span>
                 <CustomAudioPlayer src={audioUrl} initialDuration={audioDuration || 0} theme="light" />
@@ -1368,12 +1368,12 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
             )}
 
             {selectedTags.length > 0 && (
-              <div className="mt-10 pt-6 border-t border-[#E7E7E7] flex flex-wrap items-center gap-2">
-                <span className="text-xs text-[#777777] mr-1">Tags:</span>
+              <div className={clsx('mt-10', 'pt-6', 'border-t', 'border-[#E7E7E7]', 'flex', 'flex-wrap', 'items-center', 'gap-2')}>
+                <span className={clsx('text-xs', 'text-[#777777]', 'mr-1')}>Tags:</span>
                 {selectedTags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 text-xs bg-[#F5F5F3] border border-[#E7E7E7] rounded text-[#111111]"
+                    className={clsx('px-2.5', 'py-1', 'text-xs', 'bg-[#F5F5F3]', 'border', 'border-[#E7E7E7]', 'rounded', 'text-[#111111]')}
                   >
                     #{tag}
                   </span>
@@ -1382,11 +1382,11 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
             )}
 
             {sourcePublic && (sourceUrl || sourceAuthor || sourcePlatform) && (
-              <aside className="mt-8 p-5 bg-[#F5F5F3] border border-[#E7E7E7] rounded-md space-y-2">
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#777777]">
+              <aside className={clsx('mt-8', 'p-5', 'bg-[#F5F5F3]', 'border', 'border-[#E7E7E7]', 'rounded-md', 'space-y-2')}>
+                <p className={clsx('text-xs', 'font-medium', 'uppercase', 'tracking-[0.12em]', 'text-[#777777]')}>
                   Discovery Source
                 </p>
-                <div className="text-sm text-[#111111] flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div className={clsx('text-sm', 'text-[#111111]', 'flex', 'flex-wrap', 'items-center', 'gap-x-3', 'gap-y-1')}>
                   <span>
                     Discovered on <strong>{sourcePlatform}</strong>
                   </span>
@@ -1408,7 +1408,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
                     href={sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-xs font-medium text-[#111111] underline underline-offset-4 break-all"
+                    className={clsx('inline-block', 'text-xs', 'font-medium', 'text-[#111111]', 'underline', 'underline-offset-4', 'break-all')}
                   >
                     View original post →
                   </a>
