@@ -1,0 +1,58 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import { getSiteSettings, getPublicAuthor } from '../lib/db.js';
+
+export const prerender = false;
+
+const db = Astro.locals?.runtime?.env?.DB;
+const [settings, author] = await Promise.all([
+  getSiteSettings(db),
+  getPublicAuthor(db),
+]);
+
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+---
+
+<PublicLayout
+  title="About"
+  description="The philosophy behind Scroll to Learn: capturing, understanding, and keeping knowledge discovered while scrolling."
+>
+  <article class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16">
+    <header class="pb-8 border-b border-[#E7E7E7] mb-10">
+      <p class="text-xs font-medium uppercase tracking-[0.14em] text-[#777777] mb-3">
+        About
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] leading-tight">
+        Don't just scroll through knowledge. Capture it. Understand it. Keep it.
+      </h1>
+    </header>
+
+    <div class="editorial-prose">
+      <p>
+        {settings.about_intro ||
+          'Scroll to Learn is a personal knowledge archive built to turn fleeting discoveries into lasting understanding.'}
+      </p>
+
+      <h2>Why this exists</h2>
+      <p>
+        Modern feeds are full of brilliant ideas: a 45-second architecture breakdown on TikTok, a clever
+        TypeScript pattern on X, a systems engineering thread on LinkedIn, or a deep-dive demo on YouTube.
+        Yet passive scrolling creates an illusion of learning. A week later, the insight is buried in a
+        bookmarks folder or forgotten entirely.
+      </p>
+
+      <h2>The workflow</h2>
+      <p>
+        Every article here starts as a spark discovered in the wild. Instead of leaving it as a bookmark,
+        it gets researched, tested, connected to foundational concepts, and written down in structured
+        long-form prose — with credit to where it was originally discovered.
+      </p>
+
+      <h2>Curated by {author.display_name}</h2>
+      <p>
+        {author.bio ||
+          'Software engineer and perpetual learner documenting concepts across software engineering, AI, and web technology.'}
+      </p>
+    </div>
+  </article>
+</PublicLayout>

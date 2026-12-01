@@ -1,0 +1,57 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import { getAllTopicsWithCounts } from '../../lib/db.js';
+
+export const prerender = false;
+
+const db = Astro.locals?.runtime?.env?.DB;
+const topics = await getAllTopicsWithCounts(db);
+
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+---
+
+<PublicLayout
+  title="Topics"
+  description="Explore topics across software engineering, system design, JavaScript, AI, and developer tools."
+>
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16">
+    <div class="max-w-2xl mb-12">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111]">Topics</h1>
+      <p class="text-base text-[#777777] mt-3 leading-relaxed">
+        Subjects and recurring themes documented in the archive.
+      </p>
+    </div>
+
+    {topics.length > 0 ? (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {topics.map((topic) => (
+          <a
+            href={`/topics/${topic.slug}`}
+            class="group p-6 bg-white border border-[#E7E7E7] rounded-md hover:border-[#111111] transition-colors flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h2 class="text-lg font-semibold text-[#111111] group-hover:opacity-75 transition-opacity">
+                  {topic.name}
+                </h2>
+                <span class="text-xs font-medium text-[#777777] shrink-0">
+                  {topic.article_count || 0} {topic.article_count === 1 ? 'article' : 'articles'}
+                </span>
+              </div>
+              {topic.description && (
+                <p class="text-sm text-[#777777] mt-2 leading-relaxed">
+                  {topic.description}
+                </p>
+              )}
+            </div>
+            <span class="text-xs font-medium text-[#111111] group-hover:underline underline-offset-4">
+              Explore topic →
+            </span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p class="text-sm text-[#777777]">No topics available yet.</p>
+    )}
+  </section>
+</PublicLayout>

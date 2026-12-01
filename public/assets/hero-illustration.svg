@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none" role="img" aria-label="Editorial illustration of a developer capturing ideas from scrolling into structured documentation">
+  <!-- Subtle Editorial Backdrop -->
+  <rect x="24" y="24" width="512" height="392" rx="16" fill="#F5F5F3" stroke="#E7E7E7" stroke-width="1.5"/>
+
+  <!-- Subtle Dot Matrix Texture -->
+  <g fill="#D6D5D0">
+    <circle cx="64" cy="64" r="1.5"/><circle cx="96" cy="64" r="1.5"/><circle cx="128" cy="64" r="1.5"/><circle cx="160" cy="64" r="1.5"/>
+    <circle cx="64" cy="96" r="1.5"/><circle cx="96" cy="96" r="1.5"/><circle cx="128" cy="96" r="1.5"/><circle cx="160" cy="96" r="1.5"/>
+    <circle cx="400" cy="340" r="1.5"/><circle cx="432" cy="340" r="1.5"/><circle cx="464" cy="340" r="1.5"/><circle cx="496" cy="340" r="1.5"/>
+    <circle cx="400" cy="372" r="1.5"/><circle cx="432" cy="372" r="1.5"/><circle cx="464" cy="372" r="1.5"/><circle cx="496" cy="372" r="1.5"/>
+  </g>
+
+  <!-- Abstract Technology & Knowledge Flow Arcs -->
+  <path d="M96 310 C 120 190, 210 110, 340 120 C 420 126, 468 180, 472 250" stroke="#D4D2CC" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M120 330 C 195 345, 290 325, 365 275" stroke="#D4D2CC" stroke-width="1.5"/>
+
+  <!-- Geometric Orbit Nodes -->
+  <circle cx="152" cy="184" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="336" cy="120" r="6" fill="#111111"/>
+  <circle cx="466" cy="212" r="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Floating Code Snippet Card (Top Left) -->
+  <g transform="translate(64, 88)">
+    <rect x="0" y="0" width="136" height="74" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <circle cx="16" cy="16" r="2.5" fill="#111111"/>
+    <circle cx="26" cy="16" r="2.5" fill="#CCCCCC"/>
+    <circle cx="36" cy="16" r="2.5" fill="#CCCCCC"/>
+    <line x1="14" y1="30" x2="122" y2="30" stroke="#E7E7E7" stroke-width="1"/>
+    <text x="16" y="49" fill="#111111" font-family="monospace" font-size="12" font-weight="600">{ learn: true }</text>
+    <line x1="16" y1="60" x2="88" y2="60" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Idea Spark & Lightbulb Badge (Top Right) -->
+  <g transform="translate(384, 72)">
+    <rect x="0" y="0" width="104" height="84" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <!-- Lightbulb -->
+    <path d="M52 20 C 43 20, 38 26, 38 33 C 38 38, 41 42, 44 45 L 44 50 L 60 50 L 60 45 C 63 42, 66 38, 66 33 C 66 26, 61 20, 52 20 Z" fill="#F5F5F3" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="46" y1="55" x2="58" y2="55" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="48" y1="60" x2="56" y2="60" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Rays -->
+    <line x1="52" y1="10" x2="52" y2="14" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="73" y1="22" x2="69" y2="25" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="31" y1="22" x2="35" y2="25" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="22" y1="71" x2="82" y2="71" stroke="#E7E7E7" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Central Friendly Illustrated Developer Character -->
+  <g transform="translate(188, 134)">
+    <!-- Desk / Surface Line -->
+    <line x1="-26" y1="214" x2="210" y2="214" stroke="#111111" stroke-width="1.75" stroke-linecap="round"/>
+
+    <!-- Shoulders & Sweater -->
+    <path d="M36 214 C 36 164, 58 144, 92 144 C 126 144, 148 164, 148 214 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.75" stroke-linejoin="round"/>
+    <!-- Sweater Collar -->
+    <path d="M74 146 Q 92 162 110 146" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <rect x="82" y="124" width="20" height="24" rx="6" fill="#F5F5F3" stroke="#111111" stroke-width="1.5"/>
+
+    <!-- Head -->
+    <rect x="58" y="54" width="68" height="76" rx="32" fill="#FFFFFF" stroke="#111111" stroke-width="1.75"/>
+
+    <!-- Hair (Creative editorial waves) -->
+    <path d="M56 84 C 54 54, 72 38, 94 38 C 118 38, 130 56, 128 84 C 122 70, 108 62, 90 62 C 74 62, 64 70, 56 84 Z" fill="#111111"/>
+    <path d="M72 44 Q 88 28 108 38" fill="none" stroke="#111111" stroke-width="1.75" stroke-linecap="round"/>
+
+    <!-- Ears -->
+    <path d="M58 88 C 51 88, 51 102, 58 102" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <path d="M126 88 C 133 88, 133 102, 126 102" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+
+    <!-- Glasses -->
+    <rect x="67" y="82" width="21" height="15" rx="4" fill="#F5F5F3" stroke="#111111" stroke-width="1.5"/>
+    <rect x="96" y="82" width="21" height="15" rx="4" fill="#F5F5F3" stroke="#111111" stroke-width="1.5"/>
+    <line x1="88" y1="89" x2="96" y2="89" stroke="#111111" stroke-width="1.5"/>
+
+    <!-- Eyes behind glasses -->
+    <circle cx="77.5" cy="89.5" r="2" fill="#111111"/>
+    <circle cx="106.5" cy="89.5" r="2" fill="#111111"/>
+
+    <!-- Friendly Smile -->
+    <path d="M84 110 Q 92 117 100 110" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Open Laptop / Notebook in front -->
+    <path d="M44 214 L 58 172 L 128 172 L 142 214 Z" fill="#111111" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="93" cy="193" r="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Structured Knowledge / Documentation Card (Bottom Right) -->
+  <g transform="translate(366, 224)">
+    <rect x="0" y="0" width="136" height="106" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <!-- Bookmark Ribbon -->
+    <path d="M108 0 L 108 26 L 116 20 L 124 26 L 124 0 Z" fill="#111111"/>
+    <rect x="16" y="18" width="44" height="8" rx="2" fill="#111111"/>
+    <line x1="16" y1="38" x2="118" y2="38" stroke="#E7E7E7" stroke-width="1"/>
+    <line x1="16" y1="52" x2="116" y2="52" stroke="#777777" stroke-width="2" stroke-linecap="round"/>
+    <line x1="16" y1="64" x2="104" y2="64" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+    <line x1="16" y1="76" x2="112" y2="76" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+    <line x1="16" y1="88" x2="72" y2="88" stroke="#CCCCCC" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small Scroll / Capture Arrow Badge (Bottom Left) -->
+  <g transform="translate(68, 256)">
+    <rect x="0" y="0" width="84" height="84" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+    <!-- Vertical Scroll Bar -->
+    <rect x="20" y="18" width="10" height="48" rx="5" fill="#F5F5F3" stroke="#111111" stroke-width="1.5"/>
+    <rect x="22" y="26" width="6" height="16" rx="3" fill="#111111"/>
+    <!-- Capture Lines -->
+    <line x1="40" y1="26" x2="68" y2="26" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+    <line x1="40" y1="38" x2="62" y2="38" stroke="#777777" stroke-width="2" stroke-linecap="round"/>
+    <line x1="40" y1="50" x2="66" y2="50" stroke="#999999" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40 62 L 50 62 M 58 62 L 64 58 L 68 62" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

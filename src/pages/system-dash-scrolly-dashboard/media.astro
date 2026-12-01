@@ -1,0 +1,23 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import DashboardShell from '../../components/dashboard/DashboardShell.astro';
+import MediaManager from '../../components/dashboard/MediaManager.jsx';
+import { getAdminFromRequest } from '../../lib/auth.js';
+import { getMediaListAdmin } from '../../lib/db.js';
+
+export const prerender = false;
+
+const admin = await getAdminFromRequest(Astro);
+if (!admin) {
+  return Astro.redirect('/system-dash-scrolly-dashboard/login', 302);
+}
+
+const db = Astro.locals?.runtime?.env?.DB;
+const media = await getMediaListAdmin(db, 'all');
+---
+
+<DashboardLayout title="Media Library — Scroll to Learn">
+  <DashboardShell admin={admin} currentPath={Astro.url.pathname} title="Media Library">
+    <MediaManager client:load initialMedia={media} />
+  </DashboardShell>
+</DashboardLayout>

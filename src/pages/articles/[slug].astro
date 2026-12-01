@@ -1,0 +1,204 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import ArticleContent from '../../components/public/ArticleContent.jsx';
+import CommentSection from '../../components/public/CommentSection.jsx';
+import CustomAudioPlayer from '../../components/shared/CustomAudioPlayer.jsx';
+import {
+  getPublishedArticleBySlug,
+  getPublicAuthor,
+  getRelatedArticles,
+  getApprovedCommentsForArticle,
+} from '../../lib/db.js';
+import { formatDate } from '../../lib/utils.js';
+
+export const prerender = false;
+
+const env = Astro.locals?.runtime?.env;
+const db = env?.DB;
+const { slug } = Astro.params;
+
+const article = await getPublishedArticleBySlug(db, slug);
+if (!article) {
+  return new Response('Article not found', { status: 404 });
+}
+
+const topicIds = (article.topics || []).map((t) => t.id);
+const [author, relatedArticles, comments] = await Promise.all([
+  getPublicAuthor(db),
+  getRelatedArticles(db, article.id, topicIds, 3),
+  getApprovedCommentsForArticle(db, article.id),
+]);
+
+const displayDate = formatDate(article.published_at || article.created_at, {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const turnstileSiteKey = env?.TURNSTILE_SITE_KEY || '';
+
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120');
+---
+
+<PublicLayout
+  title={article.title}
+  description={article.description || article.title}
+  image={article.cover_image_url || '/assets/hero-illustration.svg'}
+  type="article"
+  publishedTime={article.published_at || article.created_at}
+>
+  <article class="max-w-[720px] mx-auto px-5 sm:px-8 pt-8 sm:pt-12">
+    <!-- Cover Image at Top -->
+    {article.cover_image_url && (
+      <figure class="mb-7">
+        <img
+          src={article.cover_image_url}
+          alt={article.title}
+          class="w-full rounded-md max-h-[440px] object-cover"
+        />
+      </figure>
+    )}
+
+    <!-- Article Header -->
+    <header class="space-y-3 pb-6 border-b border-[#E7E7E7]">
+      <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-[#777777]">
+        {article.topics?.map((topic, idx) => (
+          <>
+            {idx > 0 && <span aria-hidden="true">·</span>}
+            <a
+              href={`/topics/${topic.slug}`}
+              class="font-bold text-[#111111] hover:opacity-70 transition-opacity"
+            >
+              {topic.name}
+            </a>
+          </>
+        ))}
+        {article.topics?.length > 0 && <span aria-hidden="true">·</span>}
+        <time class="font-medium" datetime={article.published_at || article.created_at}>{displayDate}</time>
+        <span aria-hidden="true">·</span>
+        <span class="font-medium">{article.reading_time_minutes || 1} min read</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-[38px] font-bold tracking-[-0.03em] text-[#111111] leading-[1.12]">
+        {article.title}
+      </h1>
+
+      {article.description && (
+        <p class="text-base sm:text-lg font-medium text-[#555555] leading-snug">
+          {article.description}
+        </p>
+      )}
+
+      <!-- Author Bar -->
+      <div class="pt-1 flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-[#F5F5F3] border border-[#E7E7E7] flex items-center justify-center text-xs font-bold text-[#111111]">
+          {(author.display_name || 'S').charAt(0).toUpperCase()}
+        </div>
+        <div class="text-sm leading-tight">
+          <div class="font-bold text-[#111111]">{author.display_name}</div>
+          {author.bio && (
+            <div class="text-xs text-[#777777] line-clamp-1">{author.bio}</div>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <!-- Rich Article Body -->
+    <div class="mt-7">
+      <ArticleContent contentJson={article.content_json} />
+    </div>
+
+    <!-- Attached Audio Recording (Bottom, Clean & Borderless) -->
+    {article.audio_url && (
+      <div class="mt-10 pt-6 border-t border-[#E7E7E7] space-y-1">
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-[#777777]">
+          Audio Note
+        </span>
+        <CustomAudioPlayer client:visible src={article.audio_url} initialDuration={article.audio_duration_seconds || 0} theme="light" />
+      </div>
+    )}
+
+    <!-- Tags -->
+    {article.tags && article.tags.length > 0 && (
+      <div class="mt-12 pt-6 border-t border-[#E7E7E7] flex flex-wrap items-center gap-2">
+        <span class="text-xs text-[#777777] mr-1">Tags:</span>
+        {article.tags.map((tag) => (
+          <span class="px-2.5 py-1 text-xs bg-[#F5F5F3] border border-[#E7E7E7] rounded text-[#111111]">
+            #{tag.name}
+          </span>
+        ))}
+      </div>
+    )}
+
+    <!-- Public Source Attribution -->
+    {article.source && article.source.isPublic && (
+      article.source.originalUrl || article.source.originalAuthor || article.source.platform
+    ) && (
+      <aside class="mt-10 p-5 bg-[#F5F5F3] border border-[#E7E7E7] rounded-md space-y-2">
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-[#777777]">
+          Discovery Source
+        </p>
+        <div class="text-sm text-[#111111] flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>
+            Discovered on <strong>{article.source.platform}</strong>
+          </span>
+          {article.source.originalAuthor && (
+            <>
+              <span class="text-[#777777]">·</span>
+              <span>by {article.source.originalAuthor}</span>
+            </>
+          )}
+          {article.source.discoveredAt && (
+            <>
+              <span class="text-[#777777]">·</span>
+              <span class="text-[#777777]">{article.source.discoveredAt}</span>
+            </>
+          )}
+        </div>
+        {article.source.originalUrl && (
+          <div>
+            <a
+              href={article.source.originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-medium text-[#111111] underline underline-offset-4 hover:opacity-70 break-all"
+            >
+              View original post →
+            </a>
+          </div>
+        )}
+      </aside>
+    )}
+
+    <!-- Related Articles -->
+    {relatedArticles && relatedArticles.length > 0 && (
+      <section class="mt-14 pt-10 border-t border-[#E7E7E7]">
+        <h2 class="text-lg font-bold tracking-tight text-[#111111] mb-6">
+          Continue reading
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {relatedArticles.map((rel) => (
+            <a
+              href={`/articles/${rel.slug}`}
+              class="group block p-4 border border-[#E7E7E7] rounded-md hover:border-[#111111] transition-colors"
+            >
+              <p class="text-xs text-[#777777] mb-1.5">
+                {rel.topics?.[0]?.name || 'Article'} · {rel.reading_time_minutes || 1} min
+              </p>
+              <h3 class="text-sm font-semibold text-[#111111] group-hover:opacity-75 leading-snug line-clamp-2">
+                {rel.title}
+              </h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Public Comments -->
+    <CommentSection
+      client:visible
+      articleId={article.id}
+      initialComments={comments}
+      turnstileSiteKey={turnstileSiteKey}
+    />
+  </article>
+</PublicLayout>

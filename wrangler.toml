@@ -1,0 +1,22 @@
+name = "scroll-to-learn"
+main = "dist/_worker.js/index.js"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scroll_to_learn_db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "scroll-to-learn-media"
+
+[vars]
+SITE_URL = "https://scrolltolearn.dev"
+TURNSTILE_SITE_KEY = ""

@@ -1,0 +1,46 @@
+---
+import { formatDate } from '../../lib/utils.js';
+
+const { article } = Astro.props;
+const primaryTopic = article.topics?.[0];
+const displayDate = formatDate(article.published_at || article.created_at);
+---
+
+<article class="group py-7 border-b border-[#E7E7E7] first:pt-0">
+  <a href={`/articles/${article.slug}`} class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start">
+    <div class={article.cover_image_url ? 'md:col-span-8 space-y-2.5' : 'md:col-span-12 space-y-2.5'}>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#777777]">
+        {primaryTopic && (
+          <span class="font-medium text-[#111111]">{primaryTopic.name}</span>
+        )}
+        {primaryTopic && <span aria-hidden="true">·</span>}
+        <time datetime={article.published_at || article.created_at}>{displayDate}</time>
+        <span aria-hidden="true">·</span>
+        <span>{article.reading_time_minutes || 1} min read</span>
+      </div>
+
+      <h3 class="text-xl sm:text-[22px] font-bold tracking-tight text-[#111111] group-hover:opacity-70 transition-opacity leading-snug">
+        {article.title}
+      </h3>
+
+      {article.description && (
+        <p class="text-[15px] text-[#777777] leading-relaxed line-clamp-2">
+          {article.description}
+        </p>
+      )}
+    </div>
+
+    {article.cover_image_url && (
+      <div class="md:col-span-4">
+        <div class="aspect-[16/10] w-full overflow-hidden rounded-md bg-[#F5F5F3] border border-[#E7E7E7]">
+          <img
+            src={article.cover_image_url}
+            alt={article.title}
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
+          />
+        </div>
+      </div>
+    )}
+  </a>
+</article>

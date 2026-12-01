@@ -1,0 +1,23 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import DashboardShell from '../../components/dashboard/DashboardShell.astro';
+import ArticlesManager from '../../components/dashboard/ArticlesManager.jsx';
+import { getAdminFromRequest } from '../../lib/auth.js';
+import { getAllArticlesAdmin } from '../../lib/db.js';
+
+export const prerender = false;
+
+const admin = await getAdminFromRequest(Astro);
+if (!admin) {
+  return Astro.redirect('/system-dash-scrolly-dashboard/login', 302);
+}
+
+const db = Astro.locals?.runtime?.env?.DB;
+const articles = await getAllArticlesAdmin(db, { status: 'draft' });
+---
+
+<DashboardLayout title="Drafts — Scroll to Learn">
+  <DashboardShell admin={admin} currentPath={Astro.url.pathname} title="Drafts">
+    <ArticlesManager client:load initialArticles={articles} mode="drafts" />
+  </DashboardShell>
+</DashboardLayout>

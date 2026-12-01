@@ -1,0 +1,50 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import WritingExplorer from '../components/public/WritingExplorer.jsx';
+import { getPublishedArticles, getAllTopicsWithCounts } from '../lib/db.js';
+
+export const prerender = false;
+
+const db = Astro.locals?.runtime?.env?.DB;
+const url = new URL(Astro.request.url);
+const initialTopic = url.searchParams.get('topic') || '';
+const initialSearch = url.searchParams.get('q') || '';
+const initialSort = url.searchParams.get('sort') === 'oldest' ? 'oldest' : 'newest';
+
+const [articlesRes, topics] = await Promise.all([
+  getPublishedArticles(db, {
+    limit: 10,
+    offset: 0,
+    search: initialSearch,
+    topicSlug: initialTopic,
+    sort: initialSort,
+  }),
+  getAllTopicsWithCounts(db),
+]);
+
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120');
+---
+
+<PublicLayout
+  title="Writing"
+  description="Browse all documented articles, technical write-ups, and explorations on Scroll to Learn."
+>
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16">
+    <div class="max-w-2xl mb-10">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111]">Writing</h1>
+      <p class="text-base text-[#777777] mt-3 leading-relaxed">
+        Every published note, concept breakdown, and technical exploration in the archive.
+      </p>
+    </div>
+
+    <WritingExplorer
+      client:load
+      initialArticles={articlesRes.articles}
+      initialTotal={articlesRes.total}
+      topics={topics}
+      initialTopic={initialTopic}
+      initialSearch={initialSearch}
+      initialSort={initialSort}
+    />
+  </section>
+</PublicLayout>

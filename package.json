@@ -1,0 +1,39 @@
+{
+  "name": "scroll-to-learn",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A personal knowledge publishing platform — Don't just scroll through knowledge. Capture it. Understand it. Keep it.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev ./dist",
+    "astro": "astro",
+    "db:migrate:local": "wrangler d1 migrations apply scroll_to_learn_db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply scroll_to_learn_db --remote",
+    "setup:admin": "node scripts/setup-admin.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.0",
+    "@astrojs/react": "^4.2.1",
+    "@tailwindcss/vite": "^4.1.0",
+    "@tiptap/extension-code-block-lowlight": "^2.11.5",
+    "@tiptap/extension-image": "^2.11.5",
+    "@tiptap/extension-link": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "@tiptap/extension-underline": "^2.11.5",
+    "@tiptap/pm": "^2.11.5",
+    "@tiptap/react": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "astro": "^5.5.0",
+    "framer-motion": "^12.4.10",
+    "lowlight": "^3.3.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

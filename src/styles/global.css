@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+/* Responsive Hero Oil-Painting Background */
+.hero-painting-bg {
+  background-image: url('/assets/%D9%84%D8%A7%D9%81%D8%AA%D8%A9%20%D8%AE%D8%B4%D8%A8%D9%8A%D8%A9%20%D9%84%D9%84%D8%AA%D9%85%D9%87%D9%84%20%D8%A8%D9%88%D8%B9%D9%8A.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 96% 68%;
+}
+
+@media (min-width: 640px) {
+  .hero-painting-bg {
+    background-position: 92% 55%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-painting-bg {
+    background-position: right 52%;
+  }
+}
+
+@media (min-width: 1600px) {
+  .hero-painting-bg {
+    background-position: center 50%;
+  }
+}
+
+/* Editorial article prose styling */
+.editorial-prose {
+  color: #111111;
+  font-size: 1.03125rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.editorial-prose > * + * {
+  margin-top: 0.72em;
+}
+
+.editorial-prose h1 {
+  font-size: 1.85rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-top: 1.35em;
+  margin-bottom: 0.35em;
+  color: #111111;
+}
+
+.editorial-prose h2 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.25em;
+  margin-bottom: 0.3em;
+  color: #111111;
+}
+
+.editorial-prose h3 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 1.1em;
+  margin-bottom: 0.25em;
+  color: #111111;
+}
+
+.editorial-prose p {
+  color: #111111;
+}
+
+.editorial-prose strong {
+  font-weight: 700;
+  color: #000000;
+}
+
+.editorial-prose a {
+  color: #111111;
+  text-decoration: underline;
+  text-decoration-color: #BBBBBB;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease, opacity 0.15s ease;
+}
+
+.editorial-prose a:hover {
+  text-decoration-color: #111111;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.editorial-prose li {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+  color: #111111;
+}
+
+.editorial-prose blockquote {
+  border-left: 2px solid #111111;
+  padding-left: 1.25rem;
+  margin-left: 0;
+  font-style: italic;
+  color: #444444;
+}
+
+.editorial-prose hr {
+  border: 0;
+  border-top: 1px solid #E7E7E7;
+  margin: 2.5rem 0;
+}
+
+.editorial-prose :not(pre) > code {
+  background-color: #F5F5F3;
+  color: #111111;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.88em;
+  border: 1px solid #E7E7E7;
+}
+
+.editorial-prose pre {
+  background-color: #111111;
+  color: #F5F5F3;
+  padding: 1.25rem 1.35rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  border: 1px solid #222222;
+}
+
+.editorial-prose pre code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.editorial-prose img {
+  border-radius: 6px;
+  border: 1px solid #E7E7E7;
+  max-width: 100%;
+  height: auto;
+  margin: 1.25rem 0;
+}
+
+/* Syntax highlighting tokens (minimal editorial monochrome + muted accents) */
+.hljs-comment,
+.hljs-quote {
+  color: #777777;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal {
+  color: #E5E5E5;
+  font-weight: 600;
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: #B5D2B3;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-function .hljs-title {
+  color: #F0DFB4;
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #D4B5D2;
+}
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type {
+  color: #B8CEDF;
+}
+
+/* Tiptap editor dark mode styles */
+.tiptap-editor-content .ProseMirror {
+  outline: none;
+  min-height: 460px;
+  color: #F5F5F5;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.tiptap-editor-content .ProseMirror > * + * {
+  margin-top: 1.2em;
+}
+
+.tiptap-editor-content .ProseMirror h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+.tiptap-editor-content .ProseMirror h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+.tiptap-editor-content .ProseMirror h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+
+.tiptap-editor-content .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.tiptap-editor-content .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.tiptap-editor-content .ProseMirror blockquote {
+  border-left: 2px solid #555555;
+  padding-left: 1rem;
+  color: #AAAAAA;
+  font-style: italic;
+}
+
+.tiptap-editor-content .ProseMirror hr {
+  border: 0;
+  border-top: 1px solid #242424;
+  margin: 2rem 0;
+}
+
+.tiptap-editor-content .ProseMirror :not(pre) > code {
+  background-color: #1A1A1A;
+  color: #E5E5E5;
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+  font-size: 0.88em;
+}
+
+.tiptap-editor-content .ProseMirror pre {
+  background-color: #141414;
+  border: 1px solid #222222;
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.tiptap-editor-content .ProseMirror img {
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid #222222;
+  margin: 1.5rem 0;
+  cursor: pointer;
+}
+
+.tiptap-editor-content .ProseMirror img.ProseMirror-selectednode {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.tiptap-editor-content .ProseMirror a {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-decoration-color: #666666;
+}
+
+.tiptap-editor-content .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #555555;
+  pointer-events: none;
+  height: 0;
+}

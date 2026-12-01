@@ -1,0 +1,30 @@
+---
+import DashboardLayout from '../../../layouts/DashboardLayout.astro';
+import DashboardShell from '../../../components/dashboard/DashboardShell.astro';
+import ArticleEditor from '../../../components/dashboard/ArticleEditor.jsx';
+import { getAdminFromRequest } from '../../../lib/auth.js';
+import { getArticleByIdAdmin, getAllTopicsWithCounts } from '../../../lib/db.js';
+
+export const prerender = false;
+
+const admin = await getAdminFromRequest(Astro);
+if (!admin) {
+  return Astro.redirect('/system-dash-scrolly-dashboard/login', 302);
+}
+
+const db = Astro.locals?.runtime?.env?.DB;
+const [article, topics] = await Promise.all([
+  getArticleByIdAdmin(db, Astro.params.id),
+  getAllTopicsWithCounts(db),
+]);
+
+if (!article) {
+  return Astro.redirect('/system-dash-scrolly-dashboard/articles', 302);
+}
+---
+
+<DashboardLayout title={`Edit: ${article.title} — Scroll to Learn`}>
+  <DashboardShell admin={admin} currentPath={Astro.url.pathname} title="Edit Article">
+    <ArticleEditor client:only="react" initialArticle={article} topics={topics} />
+  </DashboardShell>
+</DashboardLayout>

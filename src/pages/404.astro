@@ -1,0 +1,38 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+
+export const prerender = false;
+
+Astro.response.status = 404;
+---
+
+<PublicLayout
+  title="Page Not Found"
+  description="The page you are looking for could not be found."
+>
+  <section class="max-w-3xl mx-auto px-5 sm:px-8 py-24 sm:py-32">
+    <div class="space-y-5">
+      <p class="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">404</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111]">
+        Page not found
+      </h1>
+      <p class="text-base text-[#777777] leading-relaxed max-w-md">
+        The page you are looking for does not exist or may have been moved.
+      </p>
+      <div class="pt-4 flex flex-wrap items-center gap-4">
+        <a
+          href="/"
+          class="px-5 py-2.5 text-sm font-medium bg-[#111111] text-white rounded hover:opacity-85 transition-opacity"
+        >
+          Back to home
+        </a>
+        <a
+          href="/writing"
+          class="px-5 py-2.5 text-sm font-medium border border-[#E7E7E7] text-[#111111] rounded hover:border-[#111111] transition-colors"
+        >
+          Browse writing
+        </a>
+      </div>
+    </div>
+  </section>
+</PublicLayout>

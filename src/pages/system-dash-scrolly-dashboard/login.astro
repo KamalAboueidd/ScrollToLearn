@@ -1,0 +1,25 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import LoginView from '../../components/dashboard/LoginView.jsx';
+import { getAdminFromRequest } from '../../lib/auth.js';
+
+export const prerender = false;
+
+const admin = await getAdminFromRequest(Astro);
+if (admin) {
+  return Astro.redirect('/system-dash-scrolly-dashboard', 302);
+}
+
+const env = Astro.locals?.runtime?.env;
+const db = env?.DB;
+let setupRequired = false;
+if (db) {
+  const row = await db.prepare('SELECT COUNT(*) AS count FROM admins').first();
+  setupRequired = (row?.count || 0) === 0;
+}
+const requiresToken = Boolean(env?.ADMIN_SETUP_TOKEN);
+---
+
+<DashboardLayout title={setupRequired ? 'Setup — Scroll to Learn' : 'Sign In — Scroll to Learn'}>
+  <LoginView client:load setupRequired={setupRequired} requiresToken={requiresToken} />
+</DashboardLayout>

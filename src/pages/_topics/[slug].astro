@@ -1,0 +1,60 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import ArticleCard from '../../components/public/ArticleCard.astro';
+import { getTopicBySlug, getPublishedArticles } from '../../lib/db.js';
+
+export const prerender = false;
+
+const db = Astro.locals?.runtime?.env?.DB;
+const { slug } = Astro.params;
+
+const topic = await getTopicBySlug(db, slug);
+if (!topic) {
+  return Astro.redirect('/topics', 302);
+}
+
+const { articles } = await getPublishedArticles(db, {
+  topicSlug: slug,
+  limit: 50,
+  offset: 0,
+  sort: 'newest',
+});
+
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120');
+---
+
+<PublicLayout
+  title={topic.name}
+  description={topic.description || `Articles filed under ${topic.name} on Scroll to Learn.`}
+>
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16">
+    <div class="mb-10 pb-8 border-b border-[#E7E7E7]">
+      <a href="/topics" class="text-xs font-medium text-[#777777] hover:text-[#111111] transition-colors">
+        ← All Topics
+      </a>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] mt-4">
+        {topic.name}
+      </h1>
+      {topic.description && (
+        <p class="text-base text-[#777777] mt-3 max-w-2xl leading-relaxed">
+          {topic.description}
+        </p>
+      )}
+      <p class="text-xs text-[#777777] mt-4">
+        {articles.length} {articles.length === 1 ? 'published article' : 'published articles'}
+      </p>
+    </div>
+
+    {articles.length > 0 ? (
+      <div>
+        {articles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    ) : (
+      <div class="py-16 text-center bg-[#F5F5F3] border border-[#E7E7E7] rounded-md">
+        <p class="text-sm text-[#777777]">No published articles in this topic yet.</p>
+      </div>
+    )}
+  </section>
+</PublicLayout>

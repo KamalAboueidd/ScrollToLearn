@@ -1,0 +1,101 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import DashboardShell from '../../components/dashboard/DashboardShell.astro';
+import { getAdminFromRequest } from '../../lib/auth.js';
+import { getDashboardStats } from '../../lib/db.js';
+import { formatDate } from '../../lib/utils.js';
+
+export const prerender = false;
+
+const admin = await getAdminFromRequest(Astro);
+if (!admin) {
+  return Astro.redirect('/system-dash-scrolly-dashboard/login', 302);
+}
+
+const db = Astro.locals?.runtime?.env?.DB;
+const stats = await getDashboardStats(db);
+const BASE = '/system-dash-scrolly-dashboard';
+---
+
+<DashboardLayout title="Overview — Scroll to Learn">
+  <DashboardShell admin={admin} currentPath={Astro.url.pathname} title="Overview">
+    <div class="space-y-10">
+      <!-- Restrained Typography Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[#111111] border border-[#1F1F1F] rounded-md p-5">
+          <p class="text-xs text-[#888888]">Total Articles</p>
+          <p class="text-3xl font-semibold tracking-tight text-white mt-2">{stats.totalArticles}</p>
+        </div>
+        <div class="bg-[#111111] border border-[#1F1F1F] rounded-md p-5">
+          <p class="text-xs text-[#888888]">Published</p>
+          <p class="text-3xl font-semibold tracking-tight text-white mt-2">{stats.publishedArticles}</p>
+        </div>
+        <div class="bg-[#111111] border border-[#1F1F1F] rounded-md p-5">
+          <p class="text-xs text-[#888888]">Drafts</p>
+          <p class="text-3xl font-semibold tracking-tight text-white mt-2">{stats.draftArticles}</p>
+        </div>
+        <div class="bg-[#111111] border border-[#1F1F1F] rounded-md p-5">
+          <p class="text-xs text-[#888888]">Comments</p>
+          <p class="text-3xl font-semibold tracking-tight text-white mt-2">
+            {stats.totalComments}
+            {stats.pendingComments > 0 && (
+              <span class="text-xs font-normal text-[#888888] ml-2">
+                ({stats.pendingComments} pending)
+              </span>
+            )}
+          </p>
+        </div>
+      </div>
+
+      <!-- Recently Updated Articles -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-medium text-white">Recently Updated Articles</h2>
+          <a href={`${BASE}/articles`} class="text-xs text-[#888888] hover:text-white">
+            View all →
+          </a>
+        </div>
+
+        {stats.recentArticles.length > 0 ? (
+          <div class="bg-[#111111] border border-[#1F1F1F] rounded-md divide-y divide-[#1F1F1F]">
+            {stats.recentArticles.map((article) => (
+              <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <a
+                    href={`${BASE}/edit/${article.id}`}
+                    class="text-sm font-medium text-white hover:opacity-80 truncate block"
+                  >
+                    {article.title}
+                  </a>
+                  <p class="text-xs text-[#888888] mt-0.5">
+                    Updated {formatDate(article.updated_at)} · {article.reading_time_minutes || 1} min read
+                  </p>
+                </div>
+                <span
+                  class:list={[
+                    'px-2 py-0.5 text-[11px] rounded border shrink-0',
+                    article.status === 'published'
+                      ? 'border-white/30 text-white'
+                      : 'border-[#2A2A2A] text-[#888888]',
+                  ]}
+                >
+                  {article.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="bg-[#111111] border border-[#1F1F1F] rounded-md p-10 text-center">
+            <p class="text-sm text-[#888888]">No articles yet. Start writing your first discovery.</p>
+            <a
+              href={`${BASE}/new`}
+              className="inline-block mt-4 px-4 py-2 text-xs font-medium bg-white text-[#090909] rounded hover:opacity-90"
+            >
+              Create Article
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </DashboardShell>
+</DashboardLayout>
