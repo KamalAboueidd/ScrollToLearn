@@ -22,29 +22,23 @@
   }
 }
 
-/* Responsive Hero Oil-Painting Background */
+/* Responsive Hero Landscape Background */
 .hero-painting-bg {
-  background-image: url('/assets/%D9%84%D8%A7%D9%81%D8%AA%D8%A9%20%D8%AE%D8%B4%D8%A8%D9%8A%D8%A9%20%D9%84%D9%84%D8%AA%D9%85%D9%87%D9%84%20%D8%A8%D9%88%D8%B9%D9%8A.webp');
+  background-image: url('/assets/hero-landscape.webp');
   background-size: cover;
   background-repeat: no-repeat;
-  background-position: 84% bottom;
+  background-position: 68% center;
 }
 
 @media (min-width: 640px) {
   .hero-painting-bg {
-    background-position: 92% 55%;
+    background-position: 65% center;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-painting-bg {
-    background-position: right 52%;
-  }
-}
-
-@media (min-width: 1600px) {
-  .hero-painting-bg {
-    background-position: center 50%;
+    background-position: center center;
   }
 }
 

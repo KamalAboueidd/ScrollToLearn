@@ -66,7 +66,7 @@ function DarkSelect({ value, options, onChange, ariaLabel }) {
     document.addEventListener('keydown', handleKey);
     return () => {
       document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('keydown', handleKey);
+      document.remov‍eEventListener('keydown', handleKey);
     };
   }, []);
 

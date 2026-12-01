@@ -4,7 +4,7 @@ import '../styles/global.css';
 const {
   title = 'Scroll to Learn',
   description = 'A personal archive of ideas, concepts, and discoveries from software engineering, AI, and technology.',
-  image = '/assets/hero-illustration.svg',
+  image = '/assets/hero-landscape.webp',
   type = 'website',
   publishedTime = '',
   canonicalPath = Astro.url.pathname,
@@ -71,9 +71,10 @@ const navLinks = [
       <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
         <a
           href="/"
+          style={transparentHeader ? 'text-shadow: 0 1px 12px rgba(4, 32, 46, 0.55);' : undefined}
           class:list={[
-            'text-[15px] sm:text-base font-bold tracking-tight transition-opacity hover:opacity-75',
-            transparentHeader ? 'text-[#0B1F36]' : 'text-[#111111]',
+            'text-[15px] sm:text-base font-bold tracking-tight transition-opacity hover:opacity-80',
+            transparentHeader ? 'text-white' : 'text-[#111111]',
           ]}
         >
           scroll to learn.
@@ -88,12 +89,17 @@ const navLinks = [
               return (
                 <a
                   href={link.href}
+                  style={
+                    transparentHeader
+                      ? 'text-shadow: 0 1px 12px rgba(4, 32, 46, 0.55);'
+                      : undefined
+                  }
                   class:list={[
                     'text-sm font-semibold transition-opacity',
                     transparentHeader
                       ? isActive
-                        ? 'text-[#0B1F36] opacity-100'
-                        : 'text-[#0B1F36]/85 hover:opacity-100'
+                        ? 'text-white opacity-100'
+                        : 'text-white/95 hover:opacity-100'
                       : isActive
                         ? 'text-[#111111]'
                         : 'text-[#777777] hover:text-[#111111]',
@@ -107,9 +113,10 @@ const navLinks = [
             href="/writing"
             aria-label="Search articles"
             title="Search articles"
+            style={transparentHeader ? 'text-shadow: 0 1px 12px rgba(4, 32, 46, 0.55);' : undefined}
             class:list={[
               'transition-opacity hover:opacity-100',
-              transparentHeader ? 'text-[#0B1F36]/85' : 'text-[#777777] hover:text-[#111111]',
+              transparentHeader ? 'text-white/95' : 'text-[#777777] hover:text-[#111111]',
             ]}
           >
             <svg
