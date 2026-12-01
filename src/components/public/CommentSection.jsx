@@ -91,12 +91,12 @@ export default function CommentSection({ articleId, initialComments = [], turnst
   }
 
   return (
-    <section aria-labelledby="comments-heading" className="pt-12 mt-12 border-t border-[#E7E7E7]">
+    <section aria-labelledby="comments-heading" className="reader-border pt-12 mt-12 border-t border-[#E7E7E7]">
       <div className="flex items-baseline justify-between mb-8">
-        <h2 id="comments-heading" className="text-xl font-bold tracking-tight text-[#111111]">
+        <h2 id="comments-heading" className="reader-text text-xl font-bold tracking-tight text-[#111111]">
           Discussion
         </h2>
-        <span className="text-sm text-[#777777]">
+        <span className="reader-muted text-sm text-[#777777]">
           {comments.length} {comments.length === 1 ? 'comment' : 'comments'}
         </span>
       </div>
@@ -105,22 +105,22 @@ export default function CommentSection({ articleId, initialComments = [], turnst
       {comments.length > 0 ? (
         <div className="space-y-6 mb-12">
           {comments.map((c) => (
-            <div key={c.id} className="pb-6 border-b border-[#E7E7E7] last:border-b-0">
+            <div key={c.id} className="reader-border pb-6 border-b border-[#E7E7E7] last:border-b-0">
               <div className="flex items-center gap-2.5 text-sm mb-2">
-                <span className="font-semibold text-[#111111]">{c.author_name}</span>
-                <span className="text-[#E7E7E7]">·</span>
-                <time className="text-xs text-[#777777]" dateTime={c.created_at}>
+                <span className="reader-text font-semibold text-[#111111]">{c.author_name}</span>
+                <span className="reader-muted text-[#E7E7E7]">·</span>
+                <time className="reader-muted text-xs text-[#777777]" dateTime={c.created_at}>
                   {formatDate(c.created_at)}
                 </time>
               </div>
-              <p className="text-[15px] text-[#222222] leading-relaxed whitespace-pre-line">
+              <p className="reader-text text-[15px] text-[#222222] leading-relaxed whitespace-pre-line">
                 {c.content}
               </p>
             </div>
           ))}
         </div>
       ) : (
-        <p className="text-sm text-[#777777] mb-10">
+        <p className="reader-muted text-sm text-[#777777] mb-10">
           No comments yet. Share your thoughts or questions below.
         </p>
       )}
@@ -128,16 +128,16 @@ export default function CommentSection({ articleId, initialComments = [], turnst
       {/* Comment Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-[#F5F5F3] border border-[#E7E7E7] rounded-md p-6 space-y-4"
+        className="reader-surface bg-[#F5F5F3] border border-[#E7E7E7] rounded-md p-6 space-y-4"
       >
-        <h3 className="text-base font-semibold text-[#111111]">Leave a comment</h3>
-        <p className="text-xs text-[#777777]">
+        <h3 className="reader-text text-base font-semibold text-[#111111]">Leave a comment</h3>
+        <p className="reader-muted text-xs text-[#777777]">
           Your email address is kept private and never published. Comments appear after moderation.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="comment-name" className="block text-xs font-medium text-[#111111] mb-1.5">
+            <label htmlFor="comment-name" className="reader-text block text-xs font-medium text-[#111111] mb-1.5">
               Name
             </label>
             <input
@@ -149,11 +149,11 @@ export default function CommentSection({ articleId, initialComments = [], turnst
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
               placeholder="Your name"
-              className="w-full px-3.5 py-2 text-sm bg-white border border-[#E7E7E7] rounded focus:outline-none focus:border-[#111111]"
+              className="reader-input w-full px-3.5 py-2 text-sm bg-white border border-[#E7E7E7] rounded focus:outline-none focus:border-[#111111]"
             />
           </div>
           <div>
-            <label htmlFor="comment-email" className="block text-xs font-medium text-[#111111] mb-1.5">
+            <label htmlFor="comment-email" className="reader-text block text-xs font-medium text-[#111111] mb-1.5">
               Email (private)
             </label>
             <input
@@ -164,13 +164,13 @@ export default function CommentSection({ articleId, initialComments = [], turnst
               value={authorEmail}
               onChange={(e) => setAuthorEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full px-3.5 py-2 text-sm bg-white border border-[#E7E7E7] rounded focus:outline-none focus:border-[#111111]"
+              className="reader-input w-full px-3.5 py-2 text-sm bg-white border border-[#E7E7E7] rounded focus:outline-none focus:border-[#111111]"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="comment-body" className="block text-xs font-medium text-[#111111] mb-1.5">
+          <label htmlFor="comment-body" className="reader-text block text-xs font-medium text-[#111111] mb-1.5">
             Comment
           </label>
           <textarea
@@ -182,7 +182,7 @@ export default function CommentSection({ articleId, initialComments = [], turnst
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write a thoughtful note..."
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E7E7E7] rounded focus:outline-none focus:border-[#111111] resize-y"
+            className="reader-input w-full px-3.5 py-2.5 text-sm bg-white border border-[#E7E7E7] rounded focus:outline-none focus:border-[#111111] resize-y"
           />
         </div>
 
@@ -193,7 +193,7 @@ export default function CommentSection({ articleId, initialComments = [], turnst
             role="status"
             className={`text-sm px-3.5 py-2.5 rounded border ${
               feedback.type === 'success'
-                ? 'bg-white border-[#111111] text-[#111111]'
+                ? 'reader-surface bg-white border-[#111111] text-[#111111] reader-text'
                 : 'bg-white border-red-300 text-red-700'
             }`}
           >
@@ -205,7 +205,7 @@ export default function CommentSection({ articleId, initialComments = [], turnst
           <button
             type="submit"
             disabled={submitting}
-            className="px-5 py-2.5 text-sm font-medium bg-[#111111] text-white rounded hover:opacity-85 transition-opacity disabled:opacity-50 cursor-pointer"
+            className="reader-btn-primary px-5 py-2.5 text-sm font-medium bg-[#111111] text-white rounded hover:opacity-85 transition-opacity disabled:opacity-50 cursor-pointer"
           >
             {submitting ? 'Submitting...' : 'Post comment'}
           </button>

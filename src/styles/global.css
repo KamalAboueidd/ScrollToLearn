@@ -317,3 +317,121 @@
   pointer-events: none;
   height: 0;
 }
+
+/* Article Reader Pitch-Dark Mode (#090909) */
+html.reader-dark,
+html.reader-dark body {
+  background-color: #090909 !important;
+  color: #FFFFFF !important;
+}
+
+html.reader-dark header,
+html.reader-dark footer {
+  background-color: #090909 !important;
+  border-color: #1F1F1F !important;
+}
+
+html.reader-dark header a,
+html.reader-dark footer span {
+  color: #FFFFFF !important;
+}
+
+html.reader-dark header nav a {
+  color: #888888 !important;
+}
+
+html.reader-dark header nav a:hover {
+  color: #FFFFFF !important;
+}
+
+html.reader-dark .editorial-prose,
+html.reader-dark .editorial-prose p,
+html.reader-dark .editorial-prose li,
+html.reader-dark .editorial-prose h1,
+html.reader-dark .editorial-prose h2,
+html.reader-dark .editorial-prose h3,
+html.reader-dark .editorial-prose strong,
+html.reader-dark .editorial-prose a {
+  color: #FFFFFF !important;
+}
+
+html.reader-dark .editorial-prose a {
+  text-decoration-color: #555555;
+}
+
+html.reader-dark .editorial-prose blockquote {
+  border-left-color: #FFFFFF;
+  color: #BBBBBB;
+}
+
+html.reader-dark .editorial-prose hr,
+html.reader-dark .editorial-prose img,
+html.reader-dark .reader-border {
+  border-color: #1F1F1F !important;
+}
+
+html.reader-dark .editorial-prose :not(pre) > code {
+  background-color: #141414;
+  color: #FFFFFF;
+  border-color: #242424;
+}
+
+html.reader-dark .reader-surface {
+  background-color: #111111 !important;
+  border-color: #1F1F1F !important;
+}
+
+html.reader-dark .reader-text {
+  color: #FFFFFF !important;
+}
+
+html.reader-dark .reader-muted {
+  color: #888888 !important;
+}
+
+html.reader-dark .reader-btn-primary {
+  background-color: #FFFFFF !important;
+  color: #090909 !important;
+}
+
+html.reader-dark .reader-btn-outline {
+  background-color: #111111 !important;
+  border-color: #242424 !important;
+  color: #FFFFFF !important;
+}
+
+html.reader-dark .reader-btn-outline:hover {
+  border-color: #FFFFFF !important;
+}
+
+html.reader-dark .reader-input {
+  background-color: #090909 !important;
+  border-color: #242424 !important;
+  color: #FFFFFF !important;
+}
+
+html.reader-dark .reader-input:focus {
+  border-color: #FFFFFF !important;
+}
+
+html.reader-dark .audio-player-root,
+html.reader-dark .audio-mute-btn {
+  color: #FFFFFF !important;
+}
+
+html.reader-dark .audio-time {
+  color: #888888 !important;
+}
+
+html.reader-dark .audio-play-btn {
+  background-color: #FFFFFF !important;
+  color: #090909 !important;
+}
+
+html.reader-dark .audio-track {
+  background-color: #1F1F1F !important;
+}
+
+html.reader-dark .audio-progress {
+  background-color: #FFFFFF !important;
+}
