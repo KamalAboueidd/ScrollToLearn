@@ -44,6 +44,13 @@ import CustomAudioPlayer from '../shared/CustomAudioPlayer.jsx';
 const lowlight = createLowlight(common);
 const BASE = '/system-dash-scrolly-dashboard';
 
+function clsx(...args) {
+  return args
+    .flat(Infinity)
+    .filter((item) => typeof item === 'string' && item.length > 0)
+    .join(' ');
+}
+
 function DarkSelect({ value, options, onChange, ariaLabel }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
