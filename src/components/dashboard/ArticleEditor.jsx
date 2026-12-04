@@ -984,7 +984,7 @@ export default function ArticleEditor({ initialArticle = null, topics = [] }) {
         </div>
 
         {/* Metadata, Source Tracking & Audio Sidebar */}
-        <div className={clsx('lg:col-span-4', 'space-y-5', 'lg:sticky', 'lg:top-6', 'lg:max-h-[calc(100vh-3rem)]', 'lg:overflow-y-auto', 'lg:pr-1')}>
+        <div className={clsx('lg:col-span-4', 'space-y-5', 'lg:sticky', 'lg:top-6', 'lg:max-h-[calc(100vh-3rem)]', 'lg:overflow-y-auto', 'no-scrollbar')}>
           <button
             type="button"
             onClick={() => setShowMeta(!showMeta)}

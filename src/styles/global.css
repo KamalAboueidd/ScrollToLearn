@@ -429,3 +429,78 @@ html.reader-dark .audio-track {
 html.reader-dark .audio-progress {
   background-color: #FFFFFF !important;
 }
+
+/* Hide scrollbar while preserving scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dashboard Light Mode (toggled via html.dash-light) */
+html.dash-light body,
+html.dash-light .bg-\[\#090909\] {
+  background-color: #FFFFFF !important;
+  color: #111111 !important;
+}
+
+html.dash-light .bg-\[\#111111\],
+html.dash-light .bg-\[\#0D0D0D\],
+html.dash-light .bg-\[\#141414\] {
+  background-color: #F5F5F3 !important;
+  color: #111111 !important;
+}
+
+html.dash-light .border-\[\#1F1F1F\],
+html.dash-light .border-\[\#222222\],
+html.dash-light .border-\[\#242424\],
+html.dash-light .border-\[\#2A2A2A\] {
+  border-color: #E7E7E7 !important;
+}
+
+html.dash-light .text-white {
+  color: #111111 !important;
+}
+
+html.dash-light .text-\[\#888888\],
+html.dash-light .text-\[\#AAAAAA\],
+html.dash-light .text-\[\#CCCCCC\] {
+  color: #666666 !important;
+}
+
+html.dash-light .bg-white {
+  background-color: #111111 !important;
+  color: #FFFFFF !important;
+}
+
+html.dash-light .text-\[\#090909\] {
+  color: #FFFFFF !important;
+}
+
+html.dash-light .tiptap-editor-content .ProseMirror,
+html.dash-light .tiptap-editor-content .ProseMirror h1,
+html.dash-light .tiptap-editor-content .ProseMirror h2,
+html.dash-light .tiptap-editor-content .ProseMirror h3,
+html.dash-light .tiptap-editor-content .ProseMirror a {
+  color: #111111 !important;
+}
+
+html.dash-light .tiptap-editor-content .ProseMirror pre {
+  background-color: #111111 !important;
+  color: #F5F5F3 !important;
+}
+
+html.dash-light input,
+html.dash-light textarea,
+html.dash-light select {
+  color: #111111 !important;
+  color-scheme: light !important;
+}
+
+html.dash-light input::placeholder,
+html.dash-light textarea::placeholder {
+  color: #999999 !important;
+}

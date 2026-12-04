@@ -1,0 +1,19 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import DashboardShell from '../../components/dashboard/DashboardShell.astro';
+import Sketchpad from '../../components/dashboard/Sketchpad.jsx';
+import { getAdminFromRequest } from '../../lib/auth.js';
+
+export const prerender = false;
+
+const admin = await getAdminFromRequest(Astro);
+if (!admin) {
+  return Astro.redirect('/system-dash-scrolly-dashboard/login', 302);
+}
+---
+
+<DashboardLayout title="Sketchpad — Scroll to Learn">
+  <DashboardShell admin={admin} currentPath={Astro.url.pathname} title="Sketchpad">
+    <Sketchpad client:only="react" />
+  </DashboardShell>
+</DashboardLayout>

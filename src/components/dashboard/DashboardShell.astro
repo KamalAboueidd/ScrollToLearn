@@ -7,6 +7,7 @@ const navItems = [
   { href: `${BASE}/articles`, label: 'All Articles' },
   { href: `${BASE}/new`, label: 'New Article' },
   { href: `${BASE}/drafts`, label: 'Drafts' },
+  { href: `${BASE}/sketchpad`, label: 'Sketchpad' },
   { href: `${BASE}/topics`, label: 'Topics' },
   { href: `${BASE}/comments`, label: 'Comments' },
   { href: `${BASE}/media`, label: 'Media Library' },
@@ -143,16 +144,35 @@ function isActive(item) {
         <h1 class="text-sm font-medium text-white truncate">{title}</h1>
       </div>
 
-      {!currentPath.startsWith(`${BASE}/new`) && (
-        <div class="flex items-center gap-4">
+      <div class="flex items-center gap-4">
+        <button
+          type="button"
+          id="dash-theme-toggle"
+          aria-label="Toggle dashboard light or dark mode"
+          title="Switch Light / Dark mode"
+          class="text-[#888888] hover:text-white transition-opacity cursor-pointer p-1"
+        >
+          <svg id="dash-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg id="dash-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        {!currentPath.startsWith(`${BASE}/new`) && (
           <a
             href={`${BASE}/new`}
             class="px-3.5 py-1.5 text-xs font-medium bg-white text-[#090909] rounded hover:opacity-90 transition-opacity"
           >
             New Article
           </a>
-        </div>
-      )}
+        )}
+      </div>
     </header>
 
     <main class="flex-1 px-4 sm:px-8 py-6 sm:py-8 max-w-6xl w-full mx-auto">
@@ -177,6 +197,26 @@ function isActive(item) {
         await fetch('/api/auth/logout', { method: 'POST' });
         window.location.href = '/system-dash-scrolly-dashboard/login';
       });
+    });
+
+    const themeBtn = document.getElementById('dash-theme-toggle');
+    const sunIcon = document.getElementById('dash-icon-sun');
+    const moonIcon = document.getElementById('dash-icon-moon');
+
+    function syncThemeIcons() {
+      const isLight = document.documentElement.classList.contains('dash-light');
+      sunIcon?.classList.toggle('hidden', !isLight);
+      moonIcon?.classList.toggle('hidden', isLight);
+    }
+    syncThemeIcons();
+
+    themeBtn?.addEventListener('click', () => {
+      const isLight = document.documentElement.classList.toggle('dash-light');
+      try {
+        localStorage.setItem('stl_dash_theme', isLight ? 'light' : 'dark');
+      } catch {}
+      syncThemeIcons();
+      window.dispatchEvent(new CustomEvent('dash-theme-change', { detail: { light: isLight } }));
     });
   })();
 </script>
