@@ -1,0 +1,26 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import DashboardShell from '../../components/dashboard/DashboardShell.astro';
+import SavedSketchesManager from '../../components/dashboard/SavedSketchesManager.jsx';
+import { getAdminFromRequest } from '../../lib/auth.js';
+
+export const prerender = false;
+
+const admin = await getAdminFromRequest(Astro);
+if (!admin) {
+  return Astro.redirect('/system-dash-scrolly-dashboard/login', 302);
+}
+
+const db = Astro.locals?.runtime?.env?.DB;
+const { results } = db
+  ? await db
+      .prepare('SELECT id, title, thumbnail_data_url, created_at, updated_at FROM sketches ORDER BY updated_at DESC')
+      .all()
+  : { results: [] };
+---
+
+<DashboardLayout title="Saved Sketches — Scroll to Learn">
+  <DashboardShell admin={admin} currentPath={Astro.url.pathname} title="Saved Sketches">
+    <SavedSketchesManager client:load initialSketches={results || []} />
+  </DashboardShell>
+</DashboardLayout>

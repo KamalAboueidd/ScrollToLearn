@@ -10,10 +10,20 @@ const admin = await getAdminFromRequest(Astro);
 if (!admin) {
   return Astro.redirect('/system-dash-scrolly-dashboard/login', 302);
 }
+
+const db = Astro.locals?.runtime?.env?.DB;
+const sketchId = new URL(Astro.request.url).searchParams.get('id');
+let initialSketch = null;
+if (db && sketchId) {
+  initialSketch = await db
+    .prepare('SELECT id, title, elements_json FROM sketches WHERE id = ? LIMIT 1')
+    .bind(sketchId)
+    .first();
+}
 ---
 
-<DashboardLayout title="Sketchpad — Scroll to Learn">
+<DashboardLayout title={initialSketch ? `${initialSketch.title} — Sketchpad` : 'Sketchpad — Scroll to Learn'}>
   <DashboardShell admin={admin} currentPath={Astro.url.pathname} title="Sketchpad">
-    <Sketchpad client:only="react" />
+    <Sketchpad client:only="react" initialSketch={initialSketch} />
   </DashboardShell>
 </DashboardLayout>

@@ -3,15 +3,16 @@ const { admin, currentPath = '/system-dash-scrolly-dashboard', title = '' } = As
 const BASE = '/system-dash-scrolly-dashboard';
 
 const navItems = [
-  { href: BASE, label: 'Overview', exact: true },
-  { href: `${BASE}/articles`, label: 'All Articles' },
-  { href: `${BASE}/new`, label: 'New Article' },
-  { href: `${BASE}/drafts`, label: 'Drafts' },
-  { href: `${BASE}/sketchpad`, label: 'Sketchpad' },
-  { href: `${BASE}/topics`, label: 'Topics' },
-  { href: `${BASE}/comments`, label: 'Comments' },
-  { href: `${BASE}/media`, label: 'Media Library' },
-  { href: `${BASE}/settings`, label: 'Settings' },
+  { href: BASE, label: 'Overview', exact: true, icon: 'overview' },
+  { href: `${BASE}/articles`, label: 'All Articles', icon: 'articles' },
+  { href: `${BASE}/new`, label: 'New Article', icon: 'new' },
+  { href: `${BASE}/drafts`, label: 'Drafts', icon: 'drafts' },
+  { href: `${BASE}/sketchpad`, label: 'Sketchpad', icon: 'sketchpad' },
+  { href: `${BASE}/saved-sketches`, label: 'Saved Sketches', icon: 'saved-sketches' },
+  { href: `${BASE}/topics`, label: 'Topics', icon: 'topics' },
+  { href: `${BASE}/comments`, label: 'Comments', icon: 'comments' },
+  { href: `${BASE}/media`, label: 'Media Library', icon: 'media' },
+  { href: `${BASE}/settings`, label: 'Settings', icon: 'settings' },
 ];
 
 function isActive(item) {
@@ -39,10 +40,42 @@ function isActive(item) {
               <a
                 href={item.href}
                 class:list={[
-                  'flex items-center gap-3 px-2 py-2 text-sm transition-opacity',
+                  'flex items-center gap-3 px-2 py-2 text-sm transition-colors',
                   active ? 'text-white font-medium' : 'text-[#888888] hover:text-white',
                 ]}
               >
+                <span class="shrink-0" aria-hidden="true">
+                  {item.icon === 'overview' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                  )}
+                  {item.icon === 'articles' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                  )}
+                  {item.icon === 'new' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+                  )}
+                  {item.icon === 'drafts' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><circle cx="12" cy="14" r="3"/><path d="M12 12.5V14l1 1"/></svg>
+                  )}
+                  {item.icon === 'sketchpad' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+                  )}
+                  {item.icon === 'saved-sketches' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+                  )}
+                  {item.icon === 'topics' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+                  )}
+                  {item.icon === 'comments' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  )}
+                  {item.icon === 'media' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  )}
+                  {item.icon === 'settings' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                  )}
+                </span>
                 <span>{item.label}</span>
               </a>
             );
@@ -57,6 +90,7 @@ function isActive(item) {
           rel="noopener noreferrer"
           class="flex items-center gap-2.5 px-2 py-1.5 text-xs text-[#888888] hover:text-white transition-colors"
         >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
           <span>View public site</span>
         </a>
         <button
@@ -64,7 +98,8 @@ function isActive(item) {
           data-logout-btn
           class="w-full flex items-center gap-2.5 px-2 py-1.5 text-xs text-[#888888] hover:text-white transition-colors cursor-pointer text-left"
         >
-          <span>Sign out ({admin?.username || 'admin'})</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span class="truncate">Sign out ({admin?.username || 'admin'})</span>
         </button>
       </div>
     </div>
@@ -95,11 +130,11 @@ function isActive(item) {
               <a
                 href={item.href}
                 class:list={[
-                  'block px-2 py-2 text-sm transition-opacity',
+                  'flex items-center gap-3 px-2 py-2 text-sm transition-colors',
                   active ? 'text-white font-medium' : 'text-[#888888] hover:text-white',
                 ]}
               >
-                {item.label}
+                <span>{item.label}</span>
               </a>
             );
           })}
@@ -110,16 +145,18 @@ function isActive(item) {
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          class="block px-2 py-1.5 text-xs text-[#888888] hover:text-white"
+          class="flex items-center gap-2.5 px-2 py-1.5 text-xs text-[#888888] hover:text-white"
         >
-          View public site
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          <span>View public site</span>
         </a>
         <button
           type="button"
           data-logout-btn
-          class="w-full px-2 py-1.5 text-xs text-[#888888] hover:text-white cursor-pointer text-left"
+          class="w-full flex items-center gap-2.5 px-2 py-1.5 text-xs text-[#888888] hover:text-white cursor-pointer text-left"
         >
-          Sign out ({admin?.username || 'admin'})
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span class="truncate">Sign out ({admin?.username || 'admin'})</span>
         </button>
       </div>
     </aside>
@@ -150,7 +187,7 @@ function isActive(item) {
           id="dash-theme-toggle"
           aria-label="Toggle dashboard light or dark mode"
           title="Switch Light / Dark mode"
-          class="text-[#888888] hover:text-white transition-opacity cursor-pointer p-1"
+          class="text-[#888888] hover:text-white transition-colors cursor-pointer p-1"
         >
           <svg id="dash-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" />

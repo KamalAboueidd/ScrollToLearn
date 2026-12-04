@@ -14,7 +14,7 @@ import {
   Redo2,
   Download,
   Trash2,
-  UploadCloud,
+  Save,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -205,11 +205,13 @@ function drawElement(ctx, el, isLight) {
   ctx.restore();
 }
 
-export default function Sketchpad() {
+export default function Sketchpad({ initialSketch = null }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const textInputRef = useRef(null);
 
+  const [sketchId, setSketchId] = useState(initialSketch?.id || null);
+  const [sketchTitle, setSketchTitle] = useState(initialSketch?.title || 'Untitled Sketch');
   const [isLight, setIsLight] = useState(() =>
     typeof document !== 'undefined' && document.documentElement.classList.contains('dash-light')
   );
@@ -220,6 +222,13 @@ export default function Sketchpad() {
   const [fontSize, setFontSize] = useState(26);
 
   const [elements, setElements] = useState(() => {
+    if (initialSketch?.elements_json) {
+      try {
+        return JSON.parse(initialSketch.elements_json);
+      } catch {
+        return [];
+      }
+    }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       return saved ? JSON.parse(saved) : [];
@@ -236,7 +245,7 @@ export default function Sketchpad() {
   const [zoom, setZoom] = useState(1);
 
   const [textEditor, setTextEditor] = useState(null); // { x, y, value }
-  const [savingMedia, setSavingMedia] = useState(false);
+  const [savingSketch, setSavingSketch] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
 
   const interactionRef = useRef({
@@ -257,12 +266,13 @@ export default function Sketchpad() {
     return () => window.removeEventListener('dash-theme-change', onThemeChange);
   }, []);
 
-  // Persist elements to localStorage
+  // Persist unsaved local buffer only when creating a new sketch
   useEffect(() => {
+    if (sketchId) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(elements));
     } catch {}
-  }, [elements]);
+  }, [elements, sketchId]);
 
   const commitHistory = useCallback(
     (nextElements) => {
@@ -591,27 +601,49 @@ export default function Sketchpad() {
     link.click();
   }
 
-  async function handleSaveToMedia() {
-    const offscreen = renderExportCanvas();
-    if (!offscreen) return;
-    setSavingMedia(true);
+  async function handleSaveSketch() {
+    if (elements.length === 0 || savingSketch) return;
+    setSavingSketch(true);
     setStatusMsg('');
     try {
-      const blob = await new Promise((resolve) => offscreen.toBlob(resolve, 'image/png'));
-      const formData = new FormData();
-      formData.append('file', blob, `sketch-${Date.now()}.png`);
-      const res = await fetch('/api/dashboard/media', { method: 'POST', body: formData });
-      if (res.ok) {
-        setStatusMsg('Saved to Media Library');
+      const offscreen = renderExportCanvas();
+      const thumbnailDataUrl = offscreen ? offscreen.toDataURL('image/png', 0.7) : '';
+      const url = sketchId
+        ? `/api/dashboard/sketches/${sketchId}`
+        : '/api/dashboard/sketches';
+      const method = sketchId ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: sketchTitle.trim() || 'Untitled Sketch',
+          elements,
+          thumbnailDataUrl,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.sketch) {
+        if (!sketchId) {
+          setSketchId(data.sketch.id);
+          window.history.replaceState(
+            {},
+            '',
+            `/system-dash-scrolly-dashboard/sketchpad?id=${data.sketch.id}`
+          );
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {}
+        }
+        setStatusMsg('Saved');
         setTimeout(() => setStatusMsg(''), 2500);
       } else {
-        const data = await res.json();
         setStatusMsg(data.error || 'Save failed');
       }
     } catch {
       setStatusMsg('Network error');
     } finally {
-      setSavingMedia(false);
+      setSavingSketch(false);
     }
   }
 
@@ -711,23 +743,31 @@ export default function Sketchpad() {
           </div>
         </div>
 
-        {/* Export & Clear Actions */}
-        <div className="flex items-center gap-2">
+        {/* Save & Export Actions */}
+        <div className="flex flex-wrap items-center gap-2">
           {statusMsg && <span className="text-xs text-[#888888]">{statusMsg}</span>}
+          <input
+            type="text"
+            value={sketchTitle}
+            onChange={(e) => setSketchTitle(e.target.value)}
+            placeholder="Sketch title..."
+            aria-label="Sketch title"
+            className="w-36 sm:w-44 px-2.5 py-1.5 text-xs bg-[#111111] border border-[#1F1F1F] rounded text-white placeholder-[#666666] focus:outline-none focus:border-white"
+          />
           <button
             type="button"
-            onClick={handleSaveToMedia}
-            disabled={savingMedia || elements.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#242424] rounded text-white hover:border-white transition-colors cursor-pointer disabled:opacity-40"
+            onClick={handleSaveSketch}
+            disabled={savingSketch || elements.length === 0}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white text-[#090909] rounded hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-40"
           >
-            <UploadCloud size={14} />
-            <span>{savingMedia ? 'Saving...' : 'Save to Media'}</span>
+            <Save size={14} />
+            <span>{savingSketch ? 'Saving...' : 'Save Sketch'}</span>
           </button>
           <button
             type="button"
             onClick={handleExportPng}
             disabled={elements.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white text-[#090909] rounded hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#242424] rounded text-white hover:border-white transition-colors cursor-pointer disabled:opacity-40"
           >
             <Download size={14} />
             <span>Export PNG</span>
