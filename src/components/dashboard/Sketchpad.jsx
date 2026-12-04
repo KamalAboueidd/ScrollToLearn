@@ -441,17 +441,23 @@ export default function Sketchpad({ initialSketch = null }) {
     setTextEditor(null);
   }
 
+  function openTextEditorFor(el) {
+    setSelectedId(el.id);
+    setColor(el.color || 'ink');
+    setFontFamily(el.fontFamily || 'Caveat, cursive');
+    setFontSize(el.fontSize || 26);
+    setTextEditor({ x: el.x, y: el.y, value: el.text || '', editingId: el.id });
+    setTimeout(() => {
+      textInputRef.current?.focus();
+    }, 20);
+  }
+
   function handleDoubleClick(e) {
     if (textEditor) return;
     const pt = screenToWorld(e.clientX, e.clientY);
     const hit = [...elements].reverse().find((el) => el.type === 'text' && hitTest(el, pt.x, pt.y));
     if (hit) {
-      setSelectedId(hit.id);
-      setColor(hit.color || 'ink');
-      setFontFamily(hit.fontFamily || 'Caveat, cursive');
-      setFontSize(hit.fontSize || 26);
-      setTextEditor({ x: hit.x, y: hit.y, value: hit.text || '', editingId: hit.id });
-      setTimeout(() => textInputRef.current?.focus(), 20);
+      openTextEditorFor(hit);
     }
   }
 
@@ -464,6 +470,12 @@ export default function Sketchpad({ initialSketch = null }) {
     const pt = screenToWorld(e.clientX, e.clientY);
 
     if (tool === 'text') {
+      const hitText = [...elements].reverse().find((el) => el.type === 'text' && hitTest(el, pt.x, pt.y));
+      if (hitText) {
+        openTextEditorFor(hitText);
+        return;
+      }
+      setSelectedId(null);
       setTextEditor({ x: pt.x, y: pt.y, value: '' });
       setTimeout(() => textInputRef.current?.focus(), 20);
       return;
@@ -884,6 +896,42 @@ export default function Sketchpad({ initialSketch = null }) {
           }`}
         />
 
+        {/* Floating Selection Actions Bar (Edit Text / Delete) */}
+        {selectedId && !textEditor && (() => {
+          const sel = elements.find((el) => el.id === selectedId);
+          if (!sel) return null;
+          const b = getElementBounds(sel);
+          const left = Math.max(8, b.x * zoom + pan.x);
+          const top = Math.max(8, b.y * zoom + pan.y - 38);
+          return (
+            <div
+              style={{ left: `${left}px`, top: `${top}px` }}
+              className="absolute z-20 flex items-center gap-1.5 bg-[#111111] border border-[#242424] rounded px-2 py-1 text-xs"
+            >
+              {sel.type === 'text' && (
+                <button
+                  type="button"
+                  onClick={() => openTextEditorFor(sel)}
+                  className="px-2 py-0.5 text-white hover:opacity-80 cursor-pointer font-medium"
+                >
+                  Edit text
+                </button>
+              )}
+              {sel.type === 'text' && <span className="text-[#333333]">|</span>}
+              <button
+                type="button"
+                onClick={() => {
+                  commitHistory(elements.filter((el) => el.id !== sel.id));
+                  setSelectedId(null);
+                }}
+                className="px-1.5 py-0.5 text-red-400 hover:text-red-300 cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          );
+        })()}
+
         {/* Floating Inline Text Editor */}
         {textEditor && (
           <textarea
@@ -898,7 +946,7 @@ export default function Sketchpad({ initialSketch = null }) {
               }
             }}
             placeholder="Type here..."
-            rows={2}
+            rows={Math.max(2, textEditor.value.split('\n').length)}
             style={{
               left: `${textEditor.x * zoom + pan.x}px`,
               top: `${textEditor.y * zoom + pan.y}px`,
@@ -907,7 +955,7 @@ export default function Sketchpad({ initialSketch = null }) {
               lineHeight: 1.25,
               color: resolveColor(color, isLight),
             }}
-            className="absolute z-20 bg-transparent border border-dashed border-[#3B82F6] rounded px-1 outline-none resize both min-w-[140px] font-semibold"
+            className="absolute z-20 bg-transparent border border-dashed border-[#3B82F6] rounded px-1 outline-none resize both min-w-[260px] font-semibold whitespace-pre"
           />
         )}
 
