@@ -373,14 +373,36 @@ export default function Sketchpad({ initialSketch = null }) {
     ctx.scale(zoom, zoom);
 
     for (const el of elements) {
+      if (textEditor?.editingId === el.id) continue;
       drawElement(ctx, el, isLight);
       if (el.id === selectedId) {
         const b = getElementBounds(el);
+        const pad = 6;
+        const bx = b.x - pad;
+        const by = b.y - pad;
+        const bw = b.w + pad * 2;
+        const bh = b.h + pad * 2;
         ctx.save();
         ctx.strokeStyle = '#3B82F6';
         ctx.lineWidth = 1.25 / zoom;
         ctx.setLineDash([4 / zoom, 4 / zoom]);
-        ctx.strokeRect(b.x - 6, b.y - 6, b.w + 12, b.h + 12);
+        ctx.strokeRect(bx, by, bw, bh);
+        ctx.setLineDash([]);
+
+        if (el.type === 'text' || el.type === 'rect' || el.type === 'diamond' || el.type === 'ellipse') {
+          const hs = 7 / zoom;
+          const corners = [
+            [bx, by],
+            [bx + bw, by],
+            [bx, by + bh],
+            [bx + bw, by + bh],
+          ];
+          for (const [cx, cy] of corners) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(cx - hs / 2, cy - hs / 2, hs, hs);
+            ctx.strokeRect(cx - hs / 2, cy - hs / 2, hs, hs);
+          }
+        }
         ctx.restore();
       }
     }
@@ -390,7 +412,7 @@ export default function Sketchpad({ initialSketch = null }) {
     }
 
     ctx.restore();
-  }, [elements, draftElement, selectedId, pan, zoom, isLight]);
+  }, [elements, draftElement, selectedId, textEditor, pan, zoom, isLight]);
 
   // Resize observer
   useEffect(() => {
@@ -461,6 +483,27 @@ export default function Sketchpad({ initialSketch = null }) {
     }
   }
 
+  function getResizeHandleHit(el, px, py) {
+    if (!el || !['text', 'rect', 'diamond', 'ellipse'].includes(el.type)) return null;
+    const b = getElementBounds(el);
+    const pad = 6;
+    const bx = b.x - pad;
+    const by = b.y - pad;
+    const bw = b.w + pad * 2;
+    const bh = b.h + pad * 2;
+    const tol = 11 / zoom;
+    const corners = [
+      { id: 'nw', x: bx, y: by },
+      { id: 'ne', x: bx + bw, y: by },
+      { id: 'sw', x: bx, y: by + bh },
+      { id: 'se', x: bx + bw, y: by + bh },
+    ];
+    for (const c of corners) {
+      if (Math.abs(px - c.x) <= tol && Math.abs(py - c.y) <= tol) return c.id;
+    }
+    return null;
+  }
+
   function handlePointerDown(e) {
     if (textEditor) {
       commitTextEditor();
@@ -495,6 +538,23 @@ export default function Sketchpad({ initialSketch = null }) {
     }
 
     if (tool === 'select') {
+      if (selectedId) {
+        const currentSelected = elements.find((el) => el.id === selectedId);
+        const handle = getResizeHandleHit(currentSelected, pt.x, pt.y);
+        if (handle && currentSelected) {
+          interactionRef.current = {
+            active: true,
+            mode: 'resize',
+            handle,
+            startWorldX: pt.x,
+            startWorldY: pt.y,
+            origBounds: getElementBounds(currentSelected),
+            origEl: structuredClone(currentSelected),
+          };
+          return;
+        }
+      }
+
       const hit = [...elements].reverse().find((el) => hitTest(el, pt.x, pt.y));
       setSelectedId(hit ? hit.id : null);
       if (hit) {
@@ -555,6 +615,55 @@ export default function Sketchpad({ initialSketch = null }) {
 
     const pt = screenToWorld(e.clientX, e.clientY);
 
+    if (state.mode === 'resize' && state.origEl) {
+      const orig = state.origEl;
+      const b = state.origBounds;
+      const h = state.handle;
+
+      if (orig.type === 'text') {
+        const origFontSize = orig.fontSize || 26;
+        const dx = pt.x - state.startWorldX;
+        const dy = pt.y - state.startWorldY;
+        const signedDelta =
+          h === 'se' ? (dx + dy) / 2 :
+          h === 'nw' ? -(dx + dy) / 2 :
+          h === 'ne' ? (dx - dy) / 2 :
+          (-dx + dy) / 2;
+        const baseDiag = Math.max(40, (b.w + b.h) / 2);
+        const scale = Math.max(0.35, Math.min(4, (baseDiag + signedDelta) / baseDiag));
+        const nextFontSize = Math.round(Math.max(10, Math.min(140, origFontSize * scale)));
+        setFontSize(nextFontSize);
+
+        setElements((prev) =>
+          prev.map((el) => {
+            if (el.id !== orig.id) return el;
+            const ratio = nextFontSize / origFontSize;
+            const newW = b.w * ratio;
+            const newH = b.h * ratio;
+            const nx = h === 'nw' || h === 'sw' ? orig.x + (b.w - newW) : orig.x;
+            const ny = h === 'nw' || h === 'ne' ? orig.y + (b.h - newH) : orig.y;
+            return { ...el, fontSize: nextFontSize, x: nx, y: ny };
+          })
+        );
+        return;
+      }
+
+      // Shapes: rect, diamond, ellipse
+      let nx1 = Math.min(orig.x, orig.x2);
+      let ny1 = Math.min(orig.y, orig.y2);
+      let nx2 = Math.max(orig.x, orig.x2);
+      let ny2 = Math.max(orig.y, orig.y2);
+      if (h === 'nw') { nx1 = pt.x; ny1 = pt.y; }
+      else if (h === 'ne') { nx2 = pt.x; ny1 = pt.y; }
+      else if (h === 'sw') { nx1 = pt.x; ny2 = pt.y; }
+      else if (h === 'se') { nx2 = pt.x; ny2 = pt.y; }
+
+      setElements((prev) =>
+        prev.map((el) => (el.id === orig.id ? { ...el, x: nx1, y: ny1, x2: nx2, y2: ny2 } : el))
+      );
+      return;
+    }
+
     if (state.mode === 'move' && state.origEl) {
       const dx = pt.x - state.startWorldX;
       const dy = pt.y - state.startWorldY;
@@ -610,7 +719,7 @@ export default function Sketchpad({ initialSketch = null }) {
     if (state.mode === 'draw' && draftElement) {
       commitHistory([...elements, draftElement]);
       setDraftElement(null);
-    } else if (state.mode === 'move') {
+    } else if (state.mode === 'move' || state.mode === 'resize') {
       commitHistory([...elements]);
     } else if (state.mode === 'erase') {
       commitHistory([...elements]);
