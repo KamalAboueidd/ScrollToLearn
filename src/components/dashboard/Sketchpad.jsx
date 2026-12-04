@@ -53,6 +53,16 @@ function resolveColor(c, isLight) {
   return c || (isLight ? '#111111' : '#FFFFFF');
 }
 
+let measureCtx = null;
+function measureTextWidth(text, fontSize, fontFamily) {
+  if (typeof document === 'undefined') return text.length * fontSize * 0.6;
+  if (!measureCtx) {
+    measureCtx = document.createElement('canvas').getContext('2d');
+  }
+  measureCtx.font = `600 ${fontSize}px ${fontFamily}`;
+  return measureCtx.measureText(text).width;
+}
+
 function getElementBounds(el) {
   if (el.type === 'pen') {
     if (!el.points || el.points.length === 0) return { x: 0, y: 0, w: 0, h: 0 };
@@ -67,11 +77,11 @@ function getElementBounds(el) {
   }
   if (el.type === 'text') {
     const lines = (el.text || '').split('\n');
-    const fontSize = el.fontSize || 24;
-    const maxLen = Math.max(1, ...lines.map((l) => l.length));
-    const approxW = maxLen * fontSize * 0.56;
-    const approxH = lines.length * fontSize * 1.25;
-    return { x: el.x, y: el.y, w: approxW, h: approxH };
+    const fontSize = el.fontSize || 26;
+    const fontFamily = el.fontFamily || 'Caveat, cursive';
+    const maxW = Math.max(24, ...lines.map((l) => measureTextWidth(l, fontSize, fontFamily)));
+    const totalH = lines.length * fontSize * 1.25;
+    return { x: el.x, y: el.y, w: maxW, h: totalH };
   }
   const x = Math.min(el.x, el.x2);
   const y = Math.min(el.y, el.y2);
@@ -322,8 +332,6 @@ export default function Sketchpad({ initialSketch = null }) {
         setSelectedId(null);
         return;
       }
-      const matched = TOOLS.find((t) => t.key === e.key.toLowerCase());
-      if (matched) setTool(matched.id);
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -406,7 +414,17 @@ export default function Sketchpad({ initialSketch = null }) {
   function commitTextEditor() {
     if (!textEditor) return;
     const trimmed = textEditor.value.trim();
-    if (trimmed) {
+    if (textEditor.editingId) {
+      if (trimmed) {
+        commitHistory(
+          elements.map((el) =>
+            el.id === textEditor.editingId ? { ...el, text: textEditor.value } : el
+          )
+        );
+      } else {
+        commitHistory(elements.filter((el) => el.id !== textEditor.editingId));
+      }
+    } else if (trimmed) {
       const newEl = {
         id: `el_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         type: 'text',
@@ -418,8 +436,23 @@ export default function Sketchpad({ initialSketch = null }) {
         fontSize,
       };
       commitHistory([...elements, newEl]);
+      setSelectedId(newEl.id);
     }
     setTextEditor(null);
+  }
+
+  function handleDoubleClick(e) {
+    if (textEditor) return;
+    const pt = screenToWorld(e.clientX, e.clientY);
+    const hit = [...elements].reverse().find((el) => el.type === 'text' && hitTest(el, pt.x, pt.y));
+    if (hit) {
+      setSelectedId(hit.id);
+      setColor(hit.color || 'ink');
+      setFontFamily(hit.fontFamily || 'Caveat, cursive');
+      setFontSize(hit.fontSize || 26);
+      setTextEditor({ x: hit.x, y: hit.y, value: hit.text || '', editingId: hit.id });
+      setTimeout(() => textInputRef.current?.focus(), 20);
+    }
   }
 
   function handlePointerDown(e) {
@@ -453,6 +486,13 @@ export default function Sketchpad({ initialSketch = null }) {
       const hit = [...elements].reverse().find((el) => hitTest(el, pt.x, pt.y));
       setSelectedId(hit ? hit.id : null);
       if (hit) {
+        if (hit.color) setColor(hit.color);
+        if (hit.type === 'text') {
+          if (hit.fontFamily) setFontFamily(hit.fontFamily);
+          if (hit.fontSize) setFontSize(hit.fontSize);
+        } else if (hit.strokeWidth) {
+          setStrokeWidth(hit.strokeWidth);
+        }
         interactionRef.current = {
           active: true,
           mode: 'move',
@@ -687,7 +727,16 @@ export default function Sketchpad({ initialSketch = null }) {
                   key={c.id}
                   type="button"
                   title={c.label}
-                  onClick={() => setColor(c.value)}
+                  onClick={() => {
+                    setColor(c.value);
+                    if (selectedId) {
+                      commitHistory(
+                        elements.map((el) =>
+                          el.id === selectedId ? { ...el, color: c.value } : el
+                        )
+                      );
+                    }
+                  }}
                   className={`w-4 h-4 rounded-full cursor-pointer border transition-transform ${
                     active ? 'scale-125 border-white ring-1 ring-[#888888]' : 'border-[#444444]'
                   }`}
@@ -702,14 +751,27 @@ export default function Sketchpad({ initialSketch = null }) {
           {/* Stroke Width */}
           <div className="flex items-center gap-1">
             {[
-              { w: 2, label: 'S' },
-              { w: 3.5, label: 'M' },
-              { w: 5.5, label: 'L' },
+              { w: 2, fs: 20, label: 'S' },
+              { w: 3.5, fs: 26, label: 'M' },
+              { w: 5.5, fs: 36, label: 'L' },
             ].map((s) => (
               <button
                 key={s.label}
                 type="button"
-                onClick={() => setStrokeWidth(s.w)}
+                onClick={() => {
+                  setStrokeWidth(s.w);
+                  setFontSize(s.fs);
+                  if (selectedId) {
+                    commitHistory(
+                      elements.map((el) => {
+                        if (el.id !== selectedId) return el;
+                        return el.type === 'text'
+                          ? { ...el, fontSize: s.fs }
+                          : { ...el, strokeWidth: s.w };
+                      })
+                    );
+                  }
+                }}
                 className={`px-1.5 py-0.5 text-[11px] rounded cursor-pointer ${
                   strokeWidth === s.w
                     ? 'bg-white text-[#090909] font-semibold'
@@ -729,7 +791,18 @@ export default function Sketchpad({ initialSketch = null }) {
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setFontFamily(f.id)}
+                onClick={() => {
+                  setFontFamily(f.id);
+                  if (selectedId) {
+                    commitHistory(
+                      elements.map((el) =>
+                        el.id === selectedId && el.type === 'text'
+                          ? { ...el, fontFamily: f.id }
+                          : el
+                      )
+                    );
+                  }
+                }}
                 style={{ fontFamily: f.id }}
                 className={`px-2 py-0.5 text-xs rounded cursor-pointer ${
                   fontFamily === f.id
@@ -799,6 +872,7 @@ export default function Sketchpad({ initialSketch = null }) {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          onDoubleClick={handleDoubleClick}
           className={`w-full h-full block ${
             tool === 'hand'
               ? 'cursor-grab active:cursor-grabbing'
