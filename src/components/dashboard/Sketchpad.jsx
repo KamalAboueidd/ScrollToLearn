@@ -1041,32 +1041,46 @@ export default function Sketchpad({ initialSketch = null }) {
           );
         })()}
 
-        {/* Floating Inline Text Editor */}
-        {textEditor && (
-          <textarea
-            ref={textInputRef}
-            value={textEditor.value}
-            onChange={(e) => setTextEditor((prev) => ({ ...prev, value: e.target.value }))}
-            onBlur={commitTextEditor}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') {
-                e.preventDefault();
-                commitTextEditor();
-              }
-            }}
-            placeholder="Type here..."
-            rows={Math.max(2, textEditor.value.split('\n').length)}
-            style={{
-              left: `${textEditor.x * zoom + pan.x}px`,
-              top: `${textEditor.y * zoom + pan.y}px`,
-              fontFamily,
-              fontSize: `${fontSize * zoom}px`,
-              lineHeight: 1.25,
-              color: resolveColor(color, isLight),
-            }}
-            className="absolute z-20 bg-transparent border border-dashed border-[#3B82F6] rounded px-1 outline-none resize both min-w-[260px] font-semibold whitespace-pre"
-          />
-        )}
+        {/* Floating Inline Text Editor (auto-expands in width & height as you type) */}
+        {textEditor && (() => {
+          const lines = (textEditor.value || 'Type here...').split('\n');
+          const scaledFontSize = fontSize * zoom;
+          const autoWidth = Math.max(
+            180,
+            ...lines.map((line) => measureTextWidth(line || ' ', scaledFontSize, fontFamily) + 32)
+          );
+          const autoHeight = Math.max(
+            scaledFontSize * 1.4,
+            lines.length * scaledFontSize * 1.25 + 14
+          );
+          return (
+            <textarea
+              ref={textInputRef}
+              value={textEditor.value}
+              onChange={(e) => setTextEditor((prev) => ({ ...prev, value: e.target.value }))}
+              onBlur={commitTextEditor}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.preventDefault();
+                  commitTextEditor();
+                }
+              }}
+              placeholder="Type here..."
+              wrap="off"
+              style={{
+                left: `${textEditor.x * zoom + pan.x}px`,
+                top: `${textEditor.y * zoom + pan.y}px`,
+                width: `${autoWidth}px`,
+                height: `${autoHeight}px`,
+                fontFamily,
+                fontSize: `${scaledFontSize}px`,
+                lineHeight: 1.25,
+                color: resolveColor(color, isLight),
+              }}
+              className="absolute z-20 bg-transparent border border-dashed border-[#3B82F6] rounded px-1 outline-none resize-none overflow-hidden font-semibold whitespace-pre"
+            />
+          );
+        })()}
 
         {/* Bottom-Left Undo/Redo & Zoom */}
         <div className="absolute bottom-3 left-3 flex items-center gap-2">
